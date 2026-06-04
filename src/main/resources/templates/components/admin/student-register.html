@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="content">
+
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="rf-card p-4">
+        <h5 class="mb-4">Register Student</h5>
+        <div class="rf-card-body">
+            <form action="/admin/students/save" enctype="multipart/form-data" method="post">
+
+                <!-- Basic Info -->
+                <h6 class="rf-section-label">Basic Info</h6>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 rf-field">
+                        <label class="rf-label">Full Name *</label>
+                        <input class="rf-control" name="fullName" required type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="rf-label">Email *</label>
+                        <input class="rf-control" name="email" required type="email">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="rf-label">Phone *</label>
+                        <input class="rf-control" name="phone" required type="text">
+                    </div>
+                    <div class="col-md-6 rf-field">
+                        <label class="rf-label">Gender *</label>
+                        <select class="rf-control" name="gender" required>
+                            <option value="">Select</option>
+                            <option th:each="g : ${genders}"
+                                    th:text="${g}" th:value="${g}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- College Info -->
+                <h6 class="rf-section-label">College Info</h6>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="rf-label">College Name</label>
+                        <input class="rf-control" name="collegeName" type="text">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="rf-label">Course</label>
+                        <input class="rf-control" name="course" type="text">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="rf-label">Year</label>
+                        <input class="rf-control" name="year" placeholder="1st" type="text">
+                    </div>
+                </div>
+
+                <!-- Parent Info -->
+                <h6 class="rf-section-label">Parent / Guardian</h6>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="rf-label">Name</label>
+                        <input class="rf-control" name="parentName" type="text">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="rf-label">Phone</label>
+                        <input class="rf-control" name="parentPhone" type="text">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="rf-label">Relation</label>
+                        <input class="rf-control" name="parentRelation" placeholder="Father" type="text">
+                    </div>
+                </div>
+
+                <!-- Room & Payment -->
+                <h6 class="rf-section-label">Room & Admission Fee (Rs. 2000)</h6>
+                <div class="row g-3 mb-3">
+                    <div class="rf-field">
+                        <label class="rf-label">Assign Room *</label>
+                        <select class="rf-control" name="roomId" required>
+                            <option value="">Select Room</option>
+                            <option th:each="room : ${availableRooms}"
+                                    th:text="${room.roomNumber + ' (Capacity: ' + room.capacity + ')'}"
+                                    th:value="${room.id}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="rf-field">
+                        <label class="rf-label">Payment Mode *</label>
+                        <select class="rf-control" name="admissionPaymentMode" onchange="toggleScreenshot(this.value)"
+                                required>
+                            <option value="">Select</option>
+                            <option value="CASH">Cash</option>
+                            <option value="SCREENSHOT">Screenshot</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" id="screenshotDiv" style="display:none;">
+                        <label class="rf-label">Payment Screenshot</label>
+                        <div class="rf-upload-zone">
+                            <input accept="image/*"
+                                   name="admissionScreenshot"
+                                   onchange="previewScreenshot(this)"
+                                   type="file">
+                            <div class="rf-upload-icon">
+                                <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                     viewBox="0 0 24 24">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" x2="12" y1="3" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="rf-upload-text">
+                                <p>Upload screenshot</p>
+                                <span>PNG, JPG, WEBP</span>
+                            </div>
+                            <div class="rf-preview" id="screenshotPreview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Register Student</button>
+                <a class="btn btn-outline-secondary ms-2" href="/admin/students">Cancel</a>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleScreenshot(value) {
+            document.getElementById('screenshotDiv').style.display =
+                value === 'SCREENSHOT' ? 'block' : 'none';
+        }
+
+        function previewScreenshot(input) {
+            const preview = document.getElementById('screenshotPreview');
+            preview.innerHTML = '';
+            if (input.files && input.files[0]) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(input.files[0]);
+                img.style.cssText = 'width:100%;border-radius:8px;margin-top:8px;';
+                preview.appendChild(img);
+            }
+        }
+    </script>
+
+</div>
+</body>
+</html>

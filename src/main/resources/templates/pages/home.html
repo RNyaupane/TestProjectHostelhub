@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout/main-layout :: layout(~{::section})}">
+    <section>
+        <div class="hh-hero bg-dark">
+            <div class="container position-relative" style="z-index:2;">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="hh-badge">🏠 Nepal's Trusted Hostel Network</div>
+                        <h1 class="hh-hero-title">
+                            Your Home Away<br>From <span>Home</span>
+                        </h1>
+                        <div class="hh-divider mt-3"></div>
+                        <p class="hh-hero-sub mt-3">
+                            Safe, affordable, and comfortable hostel living for students and working professionals.
+                            Clean rooms, healthy meals, and a community that feels like family.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a class="hh-btn-primary" href="/rooms">Explore Rooms</a>
+                            <a class="hh-btn-outline" href="#facilities">Our Facilities</a>
+                        </div>
+                        <div class="d-flex gap-4 mt-5">
+                            <div>
+                                <div style="font-size:1.8rem; font-weight:700; color:#ffc107;">
+                                    200+
+                                </div>
+                                <div style="color:#adb5bd; font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">
+                                    Happy Residents
+                                </div>
+                            </div>
+                            <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                            <div>
+                                <div style="font-size:1.8rem; font-weight:700; color:#ffc107;">
+                                    50+
+                                </div>
+                                <div style="color:#adb5bd; font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">
+                                    Rooms Available
+                                </div>
+                            </div>
+                            <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                            <div>
+                                <div style="font-size:1.8rem; font-weight:700; color:#ffc107;">
+                                    5★
+                                </div>
+                                <div style="color:#adb5bd; font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">
+                                    Avg. Rating
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hh-hero-img-wrap">
+                            <img alt="Hostel room"
+                                 src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700&q=80">
+                            <div class="hh-stat-card hh-stat-1">
+                                <div class="num">Rs. 4,500</div>
+                                <div class="lbl">Starting / Month</div>
+                            </div>
+                            <div class="hh-stat-card hh-stat-2">
+                                <div class="num">24/7</div>
+                                <div class="lbl">Security</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hh-rooms">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="hh-section-label">Our Rooms</div>
+                    <h2 class="hh-section-title mt-2">Choose Your Perfect Stay</h2>
+                    <div class="hh-divider mx-auto"></div>
+                    <p class="text-muted mt-2" style="max-width:500px; margin:auto;">Clean, well-furnished rooms
+                        designed for comfort and productivity.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="hh-room-card">
+                            <img alt="Single Room"
+                                 src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80">
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="hh-room-badge">Single</span>
+                                    <div class="hh-price">Rs. 4,500 <span>/ mo</span></div>
+                                </div>
+                                <h5 class="fw-bold mt-2 mb-1">Single Room</h5>
+                                <p class="text-muted small mb-3">Private space with attached bathroom, study desk, and
+                                    wardrobe.</p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-light text-dark">🛏 Single Bed</span>
+                                    <span class="badge bg-light text-dark">🚿 Attached Bath</span>
+                                    <span class="badge bg-light text-dark">📶 WiFi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hh-room-card">
+                            <div style="position:relative;">
+                                <img alt="Shared Room"
+                                     src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500&q=80">
+                                <div style="position:absolute; top:12px; left:12px; background:#1a1a2e; color:#ffc107; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:50px;">
+                                    Most Popular
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="hh-room-badge">Shared</span>
+                                    <div class="hh-price">Rs. 2,800 <span>/ mo</span></div>
+                                </div>
+                                <h5 class="fw-bold mt-2 mb-1">Shared Room</h5>
+                                <p class="text-muted small mb-3">Cozy shared room for 2–3 residents with common bathroom
+                                    and lounge.</p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-light text-dark">🛏 2–3 Beds</span>
+                                    <span class="badge bg-light text-dark">🚿 Shared Bath</span>
+                                    <span class="badge bg-light text-dark">📶 WiFi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hh-room-card">
+                            <img alt="Deluxe Room"
+                                 src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80">
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="hh-room-badge">Deluxe</span>
+                                    <div class="hh-price">Rs. 7,000 <span>/ mo</span></div>
+                                </div>
+                                <h5 class="fw-bold mt-2 mb-1">Deluxe Room</h5>
+                                <p class="text-muted small mb-3">Spacious deluxe room with premium furnishing, AC, and
+                                    city view.</p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-light text-dark">🛏 King Bed</span>
+                                    <span class="badge bg-light text-dark">❄️ AC</span>
+                                    <span class="badge bg-light text-dark">📶 WiFi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <a class="hh-btn-primary" href="/rooms">View All Rooms</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hh-facilities" id="facilities">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="hh-section-label">What We Offer</div>
+                    <h2 class="hh-section-title mt-2" style="color:#fff;">World-Class Facilities</h2>
+                    <div class="hh-divider mx-auto"></div>
+                    <p class="mt-2" style="color:#adb5bd; max-width:480px; margin:auto;">Everything you need for a
+                        comfortable and productive life under one roof.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">🍽️</div>
+                            <h5>Healthy Meals</h5>
+                            <p>Nutritious breakfast, lunch & dinner served daily</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">📶</div>
+                            <h5>High-Speed WiFi</h5>
+                            <p>100 Mbps fiber internet throughout the building</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">🔒</div>
+                            <h5>24/7 Security</h5>
+                            <p>CCTV surveillance and security guards round the clock</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">📚</div>
+                            <h5>Study Room</h5>
+                            <p>Quiet study hall with desks and good lighting</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">🧺</div>
+                            <h5>Laundry</h5>
+                            <p>Washing machines available on every floor</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">🚗</div>
+                            <h5>Parking</h5>
+                            <p>Safe parking for bikes and vehicles</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">💧</div>
+                            <h5>24hr Hot Water</h5>
+                            <p>Solar-powered hot water supply all day</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="hh-facility-item">
+                            <div class="hh-facility-icon">🛋️</div>
+                            <h5>Common Lounge</h5>
+                            <p>Relax and socialize in our comfortable common area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             WHY CHOOSE US
+             ═══════════════════════════════════════ -->
+        <div class="hh-why">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hh-why-img">
+                            <img alt="Hostel building"
+                                 src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80">
+                            <div class="hh-why-overlay">
+                                <div style="width:44px; height:44px; min-width:44px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+                                    🏆
+                                </div>
+                                <div>
+                                    <div style="color:#ffc107; font-weight:700; font-size:0.9rem;">Rated #1 Hostel</div>
+                                    <div style="color:#adb5bd; font-size:0.82rem;">in Kathmandu Valley 2025</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hh-section-label">Why Choose Us</div>
+                        <h2 class="hh-section-title mt-2">More Than Just a Place to Sleep</h2>
+                        <div class="hh-divider"></div>
+                        <p class="text-muted mb-4">We believe a hostel should feel like home. That's why we've built a
+                            community-focused environment where you thrive.</p>
+
+                        <div class="hh-check-item">
+                            <div class="hh-check-icon">✓</div>
+                            <div>
+                                <h6>Transparent Pricing</h6>
+                                <p>No hidden charges. What you see is what you pay — utilities and meals included.</p>
+                            </div>
+                        </div>
+                        <div class="hh-check-item">
+                            <div class="hh-check-icon">✓</div>
+                            <div>
+                                <h6>Strict Cleanliness Standards</h6>
+                                <p>Daily room cleaning and weekly deep sanitization to keep your space spotless.</p>
+                            </div>
+                        </div>
+                        <div class="hh-check-item">
+                            <div class="hh-check-icon">✓</div>
+                            <div>
+                                <h6>Student & Professional Friendly</h6>
+                                <p>Flexible booking terms, quiet hours, and a supportive environment for focused work
+                                    and study.</p>
+                            </div>
+                        </div>
+                        <div class="hh-check-item">
+                            <div class="hh-check-icon">✓</div>
+                            <div>
+                                <h6>Responsive Management</h6>
+                                <p>Any issue? Our on-site manager responds within the hour — always.</p>
+                            </div>
+                        </div>
+
+                        <a class="hh-btn-primary mt-2" href="/about">Learn More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hh-testimonials">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="hh-section-label">Testimonials</div>
+                    <h2 class="hh-section-title mt-2">What Our Residents Say</h2>
+                    <div class="hh-divider mx-auto"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="hh-testi-card">
+                            <div class="hh-stars">★★★★★</div>
+                            <p class="hh-testi-text">"Best decision I made coming to Kathmandu was choosing HostelHub.
+                                The food is great, rooms are clean, and I've made lifelong friends here."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="hh-avatar">RK</div>
+                                <div>
+                                    <div style="font-weight:700; font-size:0.9rem; color:#1a1a2e;">Raj Kumar Sharma
+                                    </div>
+                                    <div style="font-size:0.8rem; color:#6c757d;">BIT Student, TU</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hh-testi-card">
+                            <div class="hh-stars">★★★★★</div>
+                            <p class="hh-testi-text">"The WiFi is super fast, which matters a lot for my online work.
+                                Management is very responsive and the place feels genuinely safe."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="hh-avatar" style="background:#0f3460;">PM</div>
+                                <div>
+                                    <div style="font-weight:700; font-size:0.9rem; color:#1a1a2e;">Priya Maharjan</div>
+                                    <div style="font-size:0.8rem; color:#6c757d;">Freelance Developer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hh-testi-card">
+                            <div class="hh-stars">★★★★☆</div>
+                            <p class="hh-testi-text">"The study room is a lifesaver during exam season. I appreciate the
+                                quiet hours policy — you can actually focus here unlike other hostels."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="hh-avatar" style="background:#198754;">AS</div>
+                                <div>
+                                    <div style="font-weight:700; font-size:0.9rem; color:#1a1a2e;">Aarav Singh</div>
+                                    <div style="font-size:0.8rem; color:#6c757d;">MBA Student, KU</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="hh-cta">
+            <div class="container position-relative" style="z-index:2;">
+                <div class="hh-section-label">Get Started Today</div>
+                <h2 class="mt-2">Ready to Find Your Room?</h2>
+                <p class="mt-3">Limited rooms available. Book now or contact us on WhatsApp for a free tour.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                    <a class="hh-btn-primary" href="/rooms" style="font-size:1.05rem; padding:16px 42px;">Browse
+                        Rooms</a>
+                    <a class="hh-btn-outline" href="https://wa.me/9779840953995" style="font-size:1.05rem; padding:15px 42px;"
+                       target="_blank">
+                        <img alt="whats app" height="30" src="/images/whats-app-icon.png"/>
+                        WhatsApp Us</a>
+                </div>
+                <p class="mt-4" style="color:#6c757d; font-size:0.85rem;">📍 Kathmandu, Nepal &nbsp;·&nbsp; 📞
+                    +977-98XXXXXXXX &nbsp;·&nbsp; ✉️ info@hostelhub.com</p>
+            </div>
+        </div>
+
+    </section>
+</div>
+</body>
+</html>

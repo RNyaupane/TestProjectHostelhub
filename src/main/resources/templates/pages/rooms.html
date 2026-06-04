@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout/main-layout :: layout(~{::section})}">
+    <section>
+        <!-- Page Header -->
+        <div class="hh-page-header">
+            <div class="container">
+                <div class="hh-breadcrumb mb-3">
+                    <a href="/">Home</a>
+                    <span> &rsaquo; Rooms</span>
+                </div>
+                <h1>Our Rooms</h1>
+                <p>Browse available rooms by floor. Click any room to view full details.</p>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="hh-filter-bar">
+            <div class="container">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span style="font-size:0.82rem; font-weight:700; color:#6c757d; margin-right:4px;">FILTER:</span>
+                    <button class="hh-filter-btn active" onclick="filterRooms('all', this)">All Rooms</button>
+                    <button class="hh-filter-btn" onclick="filterRooms('available', this)">Available Only</button>
+                    <button class="hh-filter-btn" onclick="filterRooms('single', this)">1 Seater</button>
+                    <button class="hh-filter-btn" onclick="filterRooms('double', this)">2 Seater</button>
+                    <button class="hh-filter-btn" onclick="filterRooms('triple', this)">3 Seater</button>
+                    <button class="hh-filter-btn" onclick="filterRooms('quad', this)">4 Seater</button>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <span style="font-size:0.82rem; color:#6c757d;">Floor:</span>
+                        <button class="hh-filter-btn" onclick="scrollToFloor('floor1')">Floor 1</button>
+                        <button class="hh-filter-btn" onclick="scrollToFloor('floor2')">Floor 2</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container py-5">
+
+            <!-- Summary -->
+            <div class="hh-summary">
+                <div class="hh-summary-item">
+                    <div class="num" id="total-count">12</div>
+                    <div class="lbl">Total Rooms</div>
+                </div>
+                <div class="hh-summary-item">
+                    <div class="num" id="avail-count" style="color:#065f46;">8</div>
+                    <div class="lbl">Available</div>
+                </div>
+                <div class="hh-summary-item">
+                    <div class="num" id="unavail-count" style="color:#991b1b;">4</div>
+                    <div class="lbl">Occupied</div>
+                </div>
+                <div class="hh-summary-item">
+                    <div class="num">2</div>
+                    <div class="lbl">Floors</div>
+                </div>
+            </div>
+
+            <!-- ── FLOOR 1 ── -->
+            <div class="mb-5" id="floor1">
+                <div class="hh-floor-label">
+                    <div class="hh-floor-badge">🏢 Floor 1</div>
+                    <div class="hh-floor-line"></div>
+                    <div class="hh-floor-count">6 rooms</div>
+                </div>
+
+                <div class="row g-4" id="floor1-grid">
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="1" data-seater="single">
+                        <a class="hh-room-card" href="/rooms/101">
+                            <div class="hh-room-img">
+                                <img alt="Room 101"
+                                     src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 101</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Single Room</div>
+                                <div class="hh-room-name">Standard Single</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 1 Seater</span>
+                                    <span class="hh-meta-tag">📐 120 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 4,500 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="1" data-seater="double">
+                        <a class="hh-room-card" href="/rooms/102">
+                            <div class="hh-room-img">
+                                <img alt="Room 102"
+                                     src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 102</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Standard Double</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 2 Seater</span>
+                                    <span class="hh-meta-tag">📐 160 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 2,800 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="false" data-floor="1" data-seater="triple">
+                        <a class="hh-room-card unavailable" href="/rooms/103">
+                            <div class="hh-room-img">
+                                <img alt="Room 103"
+                                     src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=500&q=80">
+                                <span class="hh-avail-badge unavailable">● Occupied</span>
+                                <span class="hh-room-num">Room 103</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Triple Share</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 3 Seater</span>
+                                    <span class="hh-meta-tag">📐 200 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 2,200 <span>/ month</span></div>
+                                    <button class="hh-view-btn disabled" disabled>Occupied</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="false" data-floor="1" data-seater="quad">
+                        <a class="hh-room-card unavailable" href="/rooms/104">
+                            <div class="hh-room-img">
+                                <img alt="Room 104"
+                                     src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=500&q=80">
+                                <span class="hh-avail-badge unavailable">● Occupied</span>
+                                <span class="hh-room-num">Room 104</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Quad Share</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 4 Seater</span>
+                                    <span class="hh-meta-tag">📐 240 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 1,800 <span>/ month</span></div>
+                                    <button class="hh-view-btn disabled" disabled>Occupied</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="1" data-seater="single">
+                        <a class="hh-room-card" href="/rooms/105">
+                            <div class="hh-room-img">
+                                <img alt="Room 105"
+                                     src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 105</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Deluxe Room</div>
+                                <div class="hh-room-name">Deluxe Single</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 1 Seater</span>
+                                    <span class="hh-meta-tag">📐 150 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 7,000 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="1" data-seater="double">
+                        <a class="hh-room-card" href="/rooms/106">
+                            <div class="hh-room-img">
+                                <img alt="Room 106"
+                                     src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 106</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Corner Double</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 1</span>
+                                    <span class="hh-meta-tag">🛏 2 Seater</span>
+                                    <span class="hh-meta-tag">📐 170 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 3,000 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── FLOOR 2 ── -->
+            <div class="mb-5" id="floor2">
+                <div class="hh-floor-label">
+                    <div class="hh-floor-badge">🏢 Floor 2</div>
+                    <div class="hh-floor-line"></div>
+                    <div class="hh-floor-count">6 rooms</div>
+                </div>
+
+                <div class="row g-4" id="floor2-grid">
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="2" data-seater="double">
+                        <a class="hh-room-card" href="/rooms/201">
+                            <div class="hh-room-img">
+                                <img alt="Room 201"
+                                     src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 201</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Standard Double</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 2 Seater</span>
+                                    <span class="hh-meta-tag">📐 160 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 2,800 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="false" data-floor="2" data-seater="single">
+                        <a class="hh-room-card unavailable" href="/rooms/202">
+                            <div class="hh-room-img">
+                                <img alt="Room 202"
+                                     src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80">
+                                <span class="hh-avail-badge unavailable">● Occupied</span>
+                                <span class="hh-room-num">Room 202</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Single Room</div>
+                                <div class="hh-room-name">Standard Single</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 1 Seater</span>
+                                    <span class="hh-meta-tag">📐 120 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 4,500 <span>/ month</span></div>
+                                    <button class="hh-view-btn disabled" disabled>Occupied</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="2" data-seater="triple">
+                        <a class="hh-room-card" href="/rooms/203">
+                            <div class="hh-room-img">
+                                <img alt="Room 203"
+                                     src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 203</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Triple Share</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 3 Seater</span>
+                                    <span class="hh-meta-tag">📐 200 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 2,200 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="2" data-seater="quad">
+                        <a class="hh-room-card" href="/rooms/204">
+                            <div class="hh-room-img">
+                                <img alt="Room 204"
+                                     src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 204</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Quad Share</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 4 Seater</span>
+                                    <span class="hh-meta-tag">📐 240 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 1,800 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="false" data-floor="2" data-seater="single">
+                        <a class="hh-room-card unavailable" href="/rooms/205">
+                            <div class="hh-room-img">
+                                <img alt="Room 205"
+                                     src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80">
+                                <span class="hh-avail-badge unavailable">● Occupied</span>
+                                <span class="hh-room-num">Room 205</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Deluxe Room</div>
+                                <div class="hh-room-name">Deluxe Single</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 1 Seater</span>
+                                    <span class="hh-meta-tag">📐 150 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 7,000 <span>/ month</span></div>
+                                    <button class="hh-view-btn disabled" disabled>Occupied</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 room-item" data-available="true" data-floor="2" data-seater="double">
+                        <a class="hh-room-card" href="/rooms/206">
+                            <div class="hh-room-img">
+                                <img alt="Room 206"
+                                     src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=80">
+                                <span class="hh-avail-badge available">● Available</span>
+                                <span class="hh-room-num">Room 206</span>
+                            </div>
+                            <div class="hh-room-body">
+                                <div class="hh-room-type">Shared Room</div>
+                                <div class="hh-room-name">Corner Double</div>
+                                <div class="hh-room-meta">
+                                    <span class="hh-meta-tag">🏢 Floor 2</span>
+                                    <span class="hh-meta-tag">🛏 2 Seater</span>
+                                    <span class="hh-meta-tag">📐 170 sq ft</span>
+                                </div>
+                                <div class="hh-room-footer">
+                                    <div class="hh-room-price">Rs. 3,000 <span>/ month</span></div>
+                                    <button class="hh-view-btn">View</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Empty state -->
+            <div class="hh-empty" id="empty-state">
+                <div style="font-size:3rem;">🔍</div>
+                <h5 style="color:#1a1a2e; margin-top:12px;">No rooms match this filter</h5>
+                <p>Try a different filter or <a href="#" onclick="filterRooms('all', null); return false;"
+                                                style="color:var(--gold); font-weight:700;">view all rooms</a></p>
+            </div>
+
+        </div>
+
+        <script>
+            function filterRooms(type, btn) {
+              document.querySelectorAll('.hh-filter-btn').forEach(b => b.classList.remove('active'));
+              if (btn) btn.classList.add('active');
+
+              const items = document.querySelectorAll('.room-item');
+              let visible = 0;
+
+              items.forEach(item => {
+                const seater = item.dataset.seater;
+                const available = item.dataset.available === 'true';
+                let show = false;
+
+                if (type === 'all') show = true;
+                else if (type === 'available') show = available;
+                else if (type === 'single') show = seater === 'single';
+                else if (type === 'double') show = seater === 'double';
+                else if (type === 'triple') show = seater === 'triple';
+                else if (type === 'quad') show = seater === 'quad';
+
+                item.style.display = show ? '' : 'none';
+                if (show) visible++;
+              });
+
+              document.getElementById('empty-state').classList.toggle('show', visible === 0);
+
+              const availCount = [...items].filter(i =>
+                i.style.display !== 'none' && i.dataset.available === 'true'
+              ).length;
+              const unavailCount = visible - availCount;
+
+              document.getElementById('total-count').textContent = visible;
+              document.getElementById('avail-count').textContent = availCount;
+              document.getElementById('unavail-count').textContent = unavailCount;
+            }
+
+            function scrollToFloor(id) {
+              document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        </script>
+
+    </section>
+</div>
+</body>
+</html>

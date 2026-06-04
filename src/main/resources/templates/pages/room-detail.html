@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+</head>
+<body>
+<div th:replace="~{layout/main-layout :: layout(~{::section})}">
+    <section>
+        <!-- Page Header -->
+        <div class="hh-page-header">
+            <div class="container">
+                <div class="hh-breadcrumb mb-3">
+                    <a href="/">Home</a>
+                    <span> &rsaquo; </span>
+                    <a href="/rooms">Rooms</a>
+                    <span> &rsaquo; Room 101</span>
+                </div>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <h1 style=" font-size:2rem; color:#fff; margin:0;">Room
+                        101</h1>
+                    <span class="hh-avail-pill available">● Available</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="container py-5">
+
+            <div class="mb-4">
+                <a class="hh-back" href="/rooms">← Back to All Rooms</a>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Left: Gallery + Description + Amenities -->
+                <div class="col-lg-8">
+
+                    <!-- Gallery -->
+                    <div class="hh-gallery">
+                        <img alt="Room 101"
+                             class="hh-main-img"
+                             id="mainImg" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80">
+                        <div class="hh-thumb-row">
+                            <img alt="View 1"
+                                 class="hh-thumb active"
+                                 onclick="switchImg(this, 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80')"
+                                 src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=200&q=80">
+                            <img alt="View 2"
+                                 class="hh-thumb"
+                                 onclick="switchImg(this, 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900&q=80')"
+                                 src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=200&q=80">
+                            <img alt="View 3"
+                                 class="hh-thumb"
+                                 onclick="switchImg(this, 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=900&q=80')"
+                                 src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=200&q=80">
+                            <img alt="View 4"
+                                 class="hh-thumb"
+                                 onclick="switchImg(this, 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80')"
+                                 src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=200&q=80">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="hh-desc-card">
+                        <div class="hh-section-mini">About This Room</div>
+                        <div class="hh-section-heading">Room Description</div>
+                        <p>Room 101 is a well-lit, single-occupancy room located on the ground floor of HostelHub.
+                            Designed for students and working professionals who value privacy and comfort, this room
+                            comes fully furnished with a single bed, study desk, wardrobe, and personal storage.</p>
+                        <p>The room receives good natural light from its east-facing window, making mornings pleasant
+                            and energetic. It is situated close to the common washroom and the building entrance, making
+                            it easily accessible.</p>
+                        <p>All utilities including electricity, water, and high-speed WiFi are included in the monthly
+                            rent. Housekeeping is provided every day.</p>
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="hh-amenities-card">
+                        <div class="hh-section-mini">What's Included</div>
+                        <div class="hh-section-heading">Room Amenities</div>
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <div class="hh-amenity"><span class="check">✓</span> Single bed with mattress</div>
+                                <div class="hh-amenity"><span class="check">✓</span> Study desk &amp; chair</div>
+                                <div class="hh-amenity"><span class="check">✓</span> Wardrobe with lock</div>
+                                <div class="hh-amenity"><span class="check">✓</span> High-speed WiFi</div>
+                                <div class="hh-amenity"><span class="check">✓</span> Daily housekeeping</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="hh-amenity"><span class="check">✓</span> 3 meals per day</div>
+                                <div class="hh-amenity"><span class="check">✓</span> 24/7 hot water</div>
+                                <div class="hh-amenity"><span class="check">✓</span> CCTV &amp; security</div>
+                                <div class="hh-amenity"><span class="check">✓</span> Shared laundry access</div>
+                                <div class="hh-amenity"><span class="check">✓</span> Common study room</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Info + CTA -->
+                <div class="col-lg-4">
+                    <div class="hh-info-card" style="position: sticky; top: 100px;">
+
+                        <div class="hh-room-type-tag">Single Room · Floor 1</div>
+                        <div class="hh-room-title">Standard Single</div>
+
+                        <div class="hh-price-block">
+                            <div>
+                                <div class="price">Rs. 4,500</div>
+                                <div class="price-note">per month · all inclusive</div>
+                            </div>
+                            <span class="hh-avail-pill available" style="font-size:0.78rem;">Available</span>
+                        </div>
+
+                        <div class="hh-detail-grid">
+                            <div class="hh-detail-item">
+                                <span class="icon">🏢</span>
+                                <div>
+                                    <div class="lbl">Floor</div>
+                                    <div class="val">Ground (1st)</div>
+                                </div>
+                            </div>
+                            <div class="hh-detail-item">
+                                <span class="icon">🛏</span>
+                                <div>
+                                    <div class="lbl">Capacity</div>
+                                    <div class="val">1 Seater</div>
+                                </div>
+                            </div>
+                            <div class="hh-detail-item">
+                                <span class="icon">📐</span>
+                                <div>
+                                    <div class="lbl">Size</div>
+                                    <div class="val">120 sq ft</div>
+                                </div>
+                            </div>
+                            <div class="hh-detail-item">
+                                <span class="icon">🚿</span>
+                                <div>
+                                    <div class="lbl">Bathroom</div>
+                                    <div class="val">Shared</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column gap-3 mt-3">
+                            <a class="hh-btn-gold" href="/rooms/101/book">🏠 Book This Room</a>
+                            <a class="hh-btn-wa"
+                               href="https://wa.me/97798XXXXXXXX?text=Hi, I'm interested in Room 101 at HostelHub."
+                               target="_blank">💬 Contact on WhatsApp</a>
+                        </div>
+
+                        <div class="hh-notice">
+                            📌 Booking requires a 1-month advance deposit. Contact us on WhatsApp for a free room tour
+                            before booking.
+                        </div>
+
+                        <div style="margin-top:20px; padding-top:16px; border-top:1px solid #f1f3f5;">
+                            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#6c757d; margin-bottom:10px;">
+                                Room Number
+                            </div>
+                            <div style=" font-size:2.5rem; font-weight:700; color:var(--dark); line-height:1;">
+                                101
+                            </div>
+                            <div style="font-size:0.82rem; color:#6c757d; margin-top:4px;">Ground Floor · East Wing
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <script>
+            function switchImg(thumb, src) {
+              document.getElementById('mainImg').src = src;
+              document.querySelectorAll('.hh-thumb').forEach(t => t.classList.remove('active'));
+              thumb.classList.add('active');
+            }
+        </script>
+
+    </section>
+</div>
+</body>
+</html>

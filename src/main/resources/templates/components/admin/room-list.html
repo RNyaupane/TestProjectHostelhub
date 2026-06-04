@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Room List — Hostel Admin</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+</head>
+
+<body>
+
+<!-- Toast -->
+<div class="rl-toast-wrap" id="toastWrap" th:if="${success}">
+    <div class="rl-toast" id="toast">
+        <div class="rl-toast-icon"><i class="fa-solid fa-check"></i></div>
+        <span th:text="${success}">Room saved successfully.</span>
+        <button class="rl-toast-close" onclick="dismissToast()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+</div>
+
+<!-- Page header -->
+<div class="rl-page-header">
+    <div>
+        <p class="rl-page-eyebrow">Management</p>
+        <h1 class="rl-page-title">Room List</h1>
+    </div>
+    <a class="rl-fab" href="/admin/rooms/add">
+        <i class="fa-solid fa-plus"></i>
+        Add Room
+    </a>
+</div>
+
+<!-- Table card -->
+<div class="rl-card">
+    <div class="rl-table-wrap">
+        <table class="rl-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Room No.</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Capacity</th>
+                <th>Description</th>
+                <th>Images</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <!-- Thymeleaf row -->
+            <tr th:each="room : ${rooms}">
+                <td><span class="rl-id" th:text="${room.id}"></span></td>
+                <td><span class="rl-room-num" th:text="${room.roomNumber}"></span></td>
+                <td><span class="rl-type" th:text="${room.type}"></span></td>
+                <td><span class="rl-price" th:text="'Rs ' + ${room.price}"></span></td>
+                <td>
+                            <span class="ha-badge ha-badge-vacant"
+                                  th:if="${room.status.name() == 'AVAILABLE'}">Available</span>
+                    <span class="ha-badge ha-badge-maintenance"
+                          th:if="${room.status.name() == 'PARTIALLY_AVAILABLE'}">Partial</span>
+                    <span class="ha-badge ha-badge-occupied"
+                          th:if="${room.status.name() == 'OCCUPIED'}">Occupied</span>
+                </td>
+                <td>
+                            <span class="rl-capacity">
+                                <i class="fa-solid fa-user"></i>
+                                <span th:text="${room.capacity}"></span>
+                            </span>
+                </td>
+                <td>
+
+                <span class="rl-desc"
+                      th:id="'desc-' + ${room.id}"
+                      th:text="${room.description}">
+                </span>
+
+                    <button class="btn btn-link p-0 rl-view-btn"
+                            th:attr="onclick='toggleDescription(' + ${room.id} + ')'"
+                            type="button">
+                        View More
+                    </button>
+
+                </td>
+                <td>
+                    <div class="rl-images">
+                        <img alt="Room Image"
+                             class="rl-img"
+                             th:each="image : ${room.images}"
+                             th:src="@{'/uploads/' + ${image}}"/>
+                    </div>
+                </td>
+                <td>
+                    <div class="rl-actions">
+                        <a class="rl-btn rl-btn-edit"
+                           th:href="@{/admin/rooms/edit/{id}(id=${room.id})}">
+                            <i class="fa-solid fa-pen-to-square py-1"></i>
+                        </a>
+                        <a class="rl-btn rl-btn-delete"
+                           onclick="return confirm('Are you sure you want to delete this room?')"
+                           th:href="@{/admin/rooms/delete/{id}(id=${room.id})}">
+                            <i class="fa-solid fa-trash-can py-1"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Toast
+    (function () {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        requestAnimationFrame(() => {
+            toast.classList.add('rl-toast-show');
+            setTimeout(() => dismissToast(), 3500);
+        });
+    })();
+
+
+    function dismissToast() {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.classList.remove('rl-toast-show');
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".rl-desc").forEach(function (el) {
+            const btn = el.nextElementSibling;
+            // check if text is actually overflowing
+            if (el.scrollWidth <= el.clientWidth) {
+                btn.style.display = "none";
+            }
+        });
+    });
+    function toggleDescription(id) {
+        const desc = document.getElementById('desc-' + id);
+        const button = event.target;
+        desc.classList.toggle('expanded');
+        if (desc.classList.contains('expanded')) {
+            button.innerText = 'View Less';
+        } else {
+            button.innerText = 'View More';
+        }
+    }
+
+</script>
+
+</body>
+</html>

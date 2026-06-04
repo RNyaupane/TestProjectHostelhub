@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/main-layout :: layout(~{::main})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Facilities – HostelHub</title>
+</head>
+
+<body>
+<main>
+
+    <!-- ── PAGE HEADER ── -->
+    <div class="hh-page-header">
+        <div class="container">
+            <nav class="hh-breadcrumb mb-2">
+                <a th:href="@{/}">Home</a>
+                <span> &rsaquo; Facilities</span>
+            </nav>
+            <div class="hh-badge mb-3">
+                <i class="ti ti-building me-1"></i> Hostel Facilities
+            </div>
+            <h1 class=" h1 py-2">Everything You Need,<br>All in One Place</h1>
+            <p>Premium hostel amenities designed for your comfort and convenience.</p>
+        </div>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <section class="py-5">
+        <div class="container">
+
+            <!-- MEALS & DINING -->
+            <div class="hh-fac-section mb-5">
+                <div class="hh-fac-section-header mb-4">
+                    <div class="hh-check-icon">
+                        <i class="ti ti-tools-kitchen-2"></i>
+                    </div>
+                    <div>
+                        <h2 class="hh-fac-section-title">Meals &amp; Dining</h2>
+                        <p class="hh-fac-section-sub mb-0">Home-cooked food served fresh three times a day</p>
+                    </div>
+                </div>
+
+                <!-- Meal Schedule -->
+                <div class="hh-fac-schedule mb-3">
+                    <div class="hh-fac-schedule-row">
+                        <span class="hh-fac-schedule-time text-white">7:00 – 9:00 AM</span>
+                        <div class="flex-grow-1">
+                            <div class="hh-fac-schedule-meal">Breakfast</div>
+                            <div class="hh-fac-schedule-desc">Parathas / bread, eggs, tea &amp; juice</div>
+                        </div>
+                        <span class="hh-fac-badge hh-badge-green">Daily</span>
+                    </div>
+                    <div class="hh-fac-schedule-row">
+                        <span class="hh-fac-schedule-time">12:30 – 2:00 PM</span>
+                        <div class="flex-grow-1">
+                            <div class="hh-fac-schedule-meal">Lunch</div>
+                            <div class="hh-fac-schedule-desc">Dal, rice, sabzi, roti &amp; salad</div>
+                        </div>
+                        <span class="hh-fac-badge hh-badge-green">Daily</span>
+                    </div>
+                    <div class="hh-fac-schedule-row">
+                        <span class="hh-fac-schedule-time">7:30 – 9:00 PM</span>
+                        <div class="flex-grow-1">
+                            <div class="hh-fac-schedule-meal">Dinner</div>
+                            <div class="hh-fac-schedule-desc">Full meal with seasonal vegetables &amp; dessert</div>
+                        </div>
+                        <span class="hh-fac-badge hh-badge-green">Daily</span>
+                    </div>
+                </div>
+
+                <div class="hh-notice">
+                    <i class="ti ti-info-circle"></i>
+                    <span>Chicken &amp; Paneer dishes served <strong>3 times per week</strong>
+                    (Mon, Wed, Sat). Special dietary requests can be arranged on prior notice.</span>
+                </div>
+            </div>
+
+            <hr class="hh-fac-divider">
+
+            <!-- ROOM & BATHROOM -->
+            <div class="hh-fac-section mb-5">
+                <div class="hh-fac-section-header mb-4">
+                    <div class="hh-check-icon">
+                        <i class="ti ti-home"></i>
+                    </div>
+                    <div>
+                        <h2 class="hh-fac-section-title">Room &amp; Bathroom</h2>
+                        <p class="hh-fac-section-sub mb-0">Clean, comfortable and well-maintained spaces</p>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">
+                                    24/7 Hot Water
+                                    <span class="hh-fac-badge hh-badge-gold ms-1">Always On</span>
+                                </div>
+                                <div class="hh-fac-item-desc">Geysers available in all bathrooms round the clock.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Attached / Common Bathrooms</div>
+                                <div class="hh-fac-item-desc">Hygienic, cleaned twice daily with essential toiletries.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Furnished Rooms</div>
+                                <div class="hh-fac-item-desc">Bed, mattress, pillow, wardrobe &amp; study table
+                                    included.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Weekly Room Cleaning</div>
+                                <div class="hh-fac-item-desc">Deep cleaning every week by hostel staff.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="hh-fac-divider">
+
+            <!-- UTILITIES & CONNECTIVITY -->
+            <div class="hh-fac-section mb-5">
+                <div class="hh-fac-section-header mb-4">
+                    <div class="hh-check-icon">
+                        <i class="ti ti-bolt"></i>
+                    </div>
+                    <div>
+                        <h2 class="hh-fac-section-title">Utilities &amp; Connectivity</h2>
+                        <p class="hh-fac-section-sub mb-0">Everything to keep you productive and comfortable</p>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">
+                                    High-Speed Wi-Fi
+                                    <span class="hh-fac-badge hh-badge-green ms-1">Free</span>
+                                </div>
+                                <div class="hh-fac-item-desc">Unlimited internet throughout the hostel building.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">24/7 Electricity</div>
+                                <div class="hh-fac-item-desc">Power backup with inverter for uninterrupted supply.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">RO Drinking Water</div>
+                                <div class="hh-fac-item-desc">Purified drinking water available at all times.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Laundry Service</div>
+                                <div class="hh-fac-item-desc">Washing machine access or laundry pickup available.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="hh-fac-divider">
+
+            <!-- SAFETY & SECURITY -->
+            <div class="hh-fac-section mb-5">
+                <div class="hh-fac-section-header mb-4">
+                    <div class="hh-check-icon">
+                        <i class="ti ti-shield-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="hh-fac-section-title">Safety &amp; Security</h2>
+                        <p class="hh-fac-section-sub mb-0">Your safety is our top priority</p>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">CCTV Surveillance</div>
+                                <div class="hh-fac-item-desc">Cameras at all entry/exit points and common areas.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">
+                                    Gated Entry
+                                    <span class="hh-fac-badge hh-badge-gold ms-1">Secure</span>
+                                </div>
+                                <div class="hh-fac-item-desc">Main gate locked by 10 PM. Warden available 24/7.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Individual Room Locks</div>
+                                <div class="hh-fac-item-desc">Personal key lock for each room.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hh-fac-item">
+                            <div class="hh-amenity-check"><i class="ti ti-check"></i></div>
+                            <div>
+                                <div class="hh-fac-item-name">Visitor Register</div>
+                                <div class="hh-fac-item-desc">All guests logged at entry for resident safety.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="hh-cta rounded-3 text-center">
+                <h2 class="hh-cta h2">Ready to Move In?</h2>
+                <p>Explore available rooms and book your spot today.</p>
+                <a class="hh-btn-primary" th:href="@{/rooms}">View Available Rooms &rarr;</a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

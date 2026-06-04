@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Student List — Hostel Admin</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+</head>
+
+<body>
+
+<!-- Toast -->
+<div class="rl-toast-wrap" id="toastWrap" th:if="${success}">
+    <div class="rl-toast" id="toast">
+        <div class="rl-toast-icon"><i class="fa-solid fa-check"></i></div>
+        <span th:text="${success}">Action successful.</span>
+        <button class="rl-toast-close" onclick="dismissToast()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+</div>
+
+<!-- Page header -->
+<div class="rl-page-header">
+    <div>
+        <p class="rl-page-eyebrow">Management</p>
+        <h1 class="rl-page-title">Student List</h1>
+    </div>
+    <a class="rl-fab" href="/admin/students/register">
+        <i class="fa-solid fa-plus"></i>
+        Add Student
+    </a>
+</div>
+
+<!-- Table card -->
+<div class="rl-card">
+    <div class="rl-table-wrap">
+        <table class="rl-table">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Room</th>
+                <th>Course</th>
+                <th>Admission Date</th>
+                <th>Admission Fee</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <!-- Empty state -->
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="9" style="text-align:center; padding: 2rem; color: #888;">
+                    No students found
+                </td>
+            </tr>
+
+            <!-- Student rows -->
+            <tr th:each="student, i : ${students}">
+                <td><span class="rl-id" th:text="${i.count}"></span></td>
+
+                <td>
+                    <span class="rl-room-num" th:text="${student.fullName}"></span>
+                </td>
+
+                <td>
+                    <span class="rl-type" th:text="${student.phone}"></span>
+                </td>
+
+                <td>
+                    <span class="rl-room-num"
+                          th:text="${student.room != null ? student.room.roomNumber : '-'}"></span>
+                </td>
+
+                <td>
+                    <span class="rl-type"
+                          th:text="${student.course != null ? student.course : '-'}"></span>
+                </td>
+
+                <td>
+                    <span class="rl-type" th:text="${student.admissionDate}"></span>
+                </td>
+
+                <td>
+                    <span class="rl-price">Rs 2000</span>
+                    <br/>
+                    <small class="rl-type" th:text="${student.admissionPaymentMode}"></small>
+                </td>
+
+                <td>
+                    <span class="ha-badge ha-badge-vacant"
+                          th:if="${student.status.name() == 'ACTIVE'}">Active</span>
+                    <span class="ha-badge ha-badge-occupied"
+                          th:if="${student.status.name() == 'LEFT'}">Left</span>
+                </td>
+
+                <td>
+                    <div class="rl-actions">
+                        <a class="rl-btn rl-btn-edit"
+                           th:href="@{/admin/students/{id}(id=${student.id})}">
+                            <i class="fa-solid fa-eye py-1"></i>
+                        </a>
+                        <a class="rl-btn rl-btn-delete"
+                           onclick="return confirm('Mark this student as left?')"
+                           th:href="@{/admin/students/{id}/leave(id=${student.id})}"
+                           th:if="${student.status.name() == 'ACTIVE'}">
+                            <i class="fa-solid fa-right-from-bracket py-1"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Toast
+    (function () {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        requestAnimationFrame(() => {
+            toast.classList.add('rl-toast-show');
+            setTimeout(() => dismissToast(), 3500);
+        });
+    })();
+
+    function dismissToast() {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.classList.remove('rl-toast-show');
+    }
+</script>
+
+</body>
+</html>

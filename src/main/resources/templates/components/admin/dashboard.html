@@ -1,0 +1,205 @@
+<div class="app">
+
+    <!-- ── Main ──────────────────────────────── -->
+    <div class="main">
+
+
+        <!-- Content -->
+        <main class="content">
+
+            <!-- Stat cards -->
+            <div class="stat-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-icon teal"><i aria-hidden="true" class="ti ti-building"></i></div>
+                        <span class="stat-delta up">+2</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">40</div>
+                        <div class="stat-label">Total rooms</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-icon coral"><i aria-hidden="true" class="ti ti-door-enter"></i></div>
+                        <span class="stat-delta down">↑ 82%</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">33</div>
+                        <div class="stat-label">Occupied</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-icon blue"><i aria-hidden="true" class="ti ti-door-off"></i></div>
+                        <span class="stat-delta up">5 free</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Vacant</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-icon amber"><i aria-hidden="true" class="ti ti-currency-rupee"></i></div>
+                        <span class="stat-delta up">↑ 12%</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">₹1.24L</div>
+                        <div class="stat-label">Revenue this month</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Middle row: chart + room map -->
+            <div class="row">
+
+                <!-- Room status map -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Room status</div>
+                            <div class="card-sub">Live floor view</div>
+                        </div>
+                        <a class="card-action" href="#">Manage →</a>
+                    </div>
+                    <div class="room-status-body">
+                        <div class="room-grid" id="room-grid">
+                            <!-- filled by JS -->
+                        </div>
+                        <div class="room-legend">
+                            <div class="room-legend-row">
+                                <div class="room-legend-left">
+                                    <div class="room-legend-swatch"
+                                         style="background: var(--ha-badge-occupied-bg); border: 1.5px solid var(--ha-badge-occupied-fg);"></div>
+                                    Occupied
+                                </div>
+                                <span class="room-legend-count" id="cnt-occupied">—</span>
+                            </div>
+                            <div class="room-legend-row">
+                                <div class="room-legend-left">
+                                    <div class="room-legend-swatch"
+                                         style="background: var(--ha-badge-vacant-bg); border: 1.5px solid var(--ha-badge-vacant-fg);"></div>
+                                    Vacant
+                                </div>
+                                <span class="room-legend-count" id="cnt-vacant">—</span>
+                            </div>
+                            <div class="room-legend-row">
+                                <div class="room-legend-left">
+                                    <div class="room-legend-swatch"
+                                         style="background: var(--ha-badge-maintenance-bg); border: 1.5px solid var(--ha-badge-maintenance-fg);"></div>
+                                    Maintenance
+                                </div>
+                                <span class="room-legend-count" id="cnt-maint">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Recent bookings -->
+            <div class="card row-3">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Recent bookings</div>
+                        <div class="card-sub">Latest check-ins and upcoming arrivals</div>
+                    </div>
+                    <a class="card-action" href="#">All bookings →</a>
+                </div>
+                <table class="bookings-table">
+                    <thead>
+                    <tr>
+                        <th>Guest</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody id="bookings-tbody">
+                    <!-- filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    const rooms = [];
+    for (let i = 1; i <= 40; i++) {
+      const r = Math.random();
+      rooms.push({
+        num: String(i).padStart(2, '0'),
+        status: r < 0.825 ? 'occupied' : r < 0.95 ? 'vacant' : 'maintenance'
+      });
+    }
+    rooms[4].status  = 'vacant';
+    rooms[11].status = 'maintenance';
+    rooms[27].status = 'vacant';
+    rooms[34].status = 'maintenance';
+
+    const grid = document.getElementById('room-grid');
+    let co = 0, cv = 0, cm = 0;
+    rooms.forEach(r => {
+      const cell = document.createElement('div');
+      cell.className = `room-cell ${r.status}`;
+      cell.textContent = r.num;
+      cell.title = `Room ${r.num} — ${r.status}`;
+      grid.appendChild(cell);
+      if (r.status === 'occupied')    co++;
+      if (r.status === 'vacant')      cv++;
+      if (r.status === 'maintenance') cm++;
+    });
+    document.getElementById('cnt-occupied').textContent = co;
+    document.getElementById('cnt-vacant').textContent   = cv;
+    document.getElementById('cnt-maint').textContent    = cm;
+
+    const avatarColors = [
+      ['#E1F5EE','#0F6E56'],['#E6F1FB','#185FA5'],
+      ['#FAEEDA','#854F0B'],['#FAECE7','#993C1D'],
+      ['#EEEDFE','#3C3489'],
+    ];
+
+    const bookings = [
+      { name:'Priya Sharma',   initials:'PS', room:'204', cin:'28 May',  cout:'31 May',  status:'occupied',    amt:'₹4,500' },
+      { name:'Ravi Kumar',     initials:'RK', room:'112', cin:'28 May',  cout:'2 Jun',   status:'occupied',    amt:'₹7,200' },
+      { name:'Sneha Patel',    initials:'SP', room:'308', cin:'29 May',  cout:'1 Jun',   status:'confirmed',   amt:'₹5,400' },
+      { name:'Arjun Das',      initials:'AD', room:'115', cin:'27 May',  cout:'29 May',  status:'vacant',      amt:'₹3,000' },
+      { name:'Meera Nair',     initials:'MN', room:'220', cin:'30 May',  cout:'4 Jun',   status:'confirmed',   amt:'₹9,000' },
+      { name:'Karan Singh',    initials:'KS', room:'401', cin:'26 May',  cout:'28 May',  status:'vacant',      amt:'₹2,400' },
+    ];
+
+    const tbody = document.getElementById('bookings-tbody');
+    bookings.forEach((b, i) => {
+      const [bg, fg] = avatarColors[i % avatarColors.length];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div class="guest-cell">
+            <div class="guest-avatar" style="background:${bg}; color:${fg};">${b.initials}</div>
+            <span class="guest-name">${b.name}</span>
+          </div>
+        </td>
+        <td><span class="room-num">${b.room}</span></td>
+        <td class="date-cell">${b.cin}</td>
+        <td class="date-cell">${b.cout}</td>
+        <td><span class="status-badge ${b.status}">${b.status.charAt(0).toUpperCase()+b.status.slice(1)}</span></td>
+        <td class="amount-cell">${b.amt}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const d = new Date();
+    document.getElementById('topbar-date').textContent =
+      d.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+</script>
+

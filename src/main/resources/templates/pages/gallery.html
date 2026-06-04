@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/main-layout :: layout(~{::main})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Gallery – HostelHub</title>
+</head>
+
+<body>
+<main>
+
+    <!-- ── PAGE HEADER ── -->
+    <div class="hh-page-header">
+        <div class="container">
+            <nav class="hh-breadcrumb mb-2">
+                <a th:href="@{/}">Home</a>
+                <span> &rsaquo; Gallery</span>
+            </nav>
+            <div class="hh-badge mb-3">
+                <i class="ti ti-camera me-1"></i> Photo Gallery
+            </div>
+            <h1 class="hh-page-header-title">A Glimpse of<br><span>Hostel Life</span></h1>
+            <p>Real spaces, real comfort — see what makes us home.</p>
+        </div>
+    </div>
+
+
+    <!-- ── GALLERY GRID ── -->
+    <section class="py-5">
+        <div class="container">
+
+            <div class="hh-gallery-grid" id="galleryGrid">
+
+                <!-- Rooms -->
+                <div class="hh-gallery-item" data-category="rooms">
+                    <img alt="Shared dormitory room"
+                         loading="lazy" src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Rooms</span>
+                            <span class="hh-gallery-title">Shared Dormitory</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&q=90"
+                                data-title="Shared Dormitory">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item hh-gallery-wide" data-category="rooms">
+                    <img alt="Private room"
+                         loading="lazy" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Rooms</span>
+                            <span class="hh-gallery-title">Private Room</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=90"
+                                data-title="Private Room">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item" data-category="rooms">
+                    <img alt="Double room"
+                         loading="lazy" src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Rooms</span>
+                            <span class="hh-gallery-title">Double Room</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=1200&q=90"
+                                data-title="Double Room">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dining -->
+                <div class="hh-gallery-item" data-category="dining">
+                    <img alt="Dining area"
+                         loading="lazy" src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Dining</span>
+                            <span class="hh-gallery-title">Dining Hall</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=1200&q=90"
+                                data-title="Dining Hall">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item hh-gallery-tall" data-category="dining">
+                    <img alt="Meal spread"
+                         loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Dining</span>
+                            <span class="hh-gallery-title">Daily Meals</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=90"
+                                data-title="Daily Meals">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item" data-category="dining">
+                    <img alt="Kitchen"
+                         loading="lazy" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Dining</span>
+                            <span class="hh-gallery-title">Kitchen</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&q=90"
+                                data-title="Kitchen">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Common Areas -->
+                <div class="hh-gallery-item hh-gallery-wide" data-category="common">
+                    <img alt="Common lounge"
+                         loading="lazy" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Common Areas</span>
+                            <span class="hh-gallery-title">Lounge Area</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=90"
+                                data-title="Lounge Area">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item" data-category="common">
+                    <img alt="Study room"
+                         loading="lazy" src="https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Common Areas</span>
+                            <span class="hh-gallery-title">Study Room</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=1200&q=90"
+                                data-title="Study Room">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item" data-category="common">
+                    <img alt="Gym area"
+                         loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Common Areas</span>
+                            <span class="hh-gallery-title">Gym</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=90"
+                                data-title="Gym">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exterior -->
+                <div class="hh-gallery-item" data-category="exterior">
+                    <img alt="Hostel building"
+                         loading="lazy" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Exterior</span>
+                            <span class="hh-gallery-title">Main Building</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=90"
+                                data-title="Main Building">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item hh-gallery-wide" data-category="exterior">
+                    <img alt="Hostel entrance"
+                         loading="lazy" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Exterior</span>
+                            <span class="hh-gallery-title">Entrance &amp; Garden</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=90"
+                                data-title="Entrance & Garden">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hh-gallery-item" data-category="exterior">
+                    <img alt="Rooftop"
+                         loading="lazy" src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=600&q=80">
+                    <div class="hh-gallery-overlay">
+                        <div class="hh-gallery-label">
+                            <span class="hh-gallery-cat">Exterior</span>
+                            <span class="hh-gallery-title">Rooftop</span>
+                        </div>
+                        <button class="hh-gallery-zoom"
+                                data-img="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=1200&q=90"
+                                data-title="Rooftop">
+                            <i class="ti ti-zoom-in"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end gallery grid -->
+
+            <div class="hh-empty" id="galleryEmpty">
+                <i class="ti ti-photo-off" style="font-size:2.5rem; color:#dee2e6;"></i>
+                <p class="mt-3 mb-0">No photos in this category yet.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── LIGHTBOX ── -->
+    <div class="hh-lightbox" id="lightbox">
+        <div class="hh-lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="hh-lightbox-content">
+            <button class="hh-lightbox-close" id="lightboxClose">
+                <i class="ti ti-x"></i>
+            </button>
+            <img alt="" id="lightboxImg" src="">
+            <div class="hh-lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

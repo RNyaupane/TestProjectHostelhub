@@ -1,0 +1,1476 @@
+/* ══════════════════════════════════════════
+   Hostel Admin — design tokens
+   ══════════════════════════════════════════ */
+:root {
+    /* brand */
+    --ha-brand-bg:           #0f1923;
+    --ha-brand-accent:       #4ade9e;
+    --ha-brand-accent-glow:  rgba(74, 222, 158, 0.18);
+    --ha-brand-accent-ring:  rgba(74, 222, 158, 0.25);
+    --ha-brand-accent-fill:  rgba(74, 222, 158, 0.12);
+
+    /* surface */
+    --ha-page-bg:            #f4f3ef;
+    --ha-card-bg:            #ffffff;
+    --ha-card-border:        rgba(0, 0, 0, 0.09);
+    --ha-row-border:         rgba(0, 0, 0, 0.06);
+    --ha-section-border:     rgba(0, 0, 0, 0.07);
+    --ha-header-border:      rgba(0, 0, 0, 0.08);
+
+    /* sidebar / drawer */
+    --ha-sidebar-item-color:      rgba(255, 255, 255, 0.6);
+    --ha-sidebar-item-hover-bg:   rgba(255, 255, 255, 0.05);
+    --ha-sidebar-item-hover-text: #ffffff;
+    --ha-sidebar-divider:         rgba(255, 255, 255, 0.06);
+    --ha-sidebar-sub-divider:     rgba(255, 255, 255, 0.05);
+    --ha-menu-btn-bg:             rgba(255, 255, 255, 0.06);
+    --ha-menu-btn-border:         rgba(255, 255, 255, 0.12);
+    --ha-menu-btn-hover-bg:       rgba(255, 255, 255, 0.12);
+
+    /* typography */
+    --ha-font-sans:   'DM Sans', sans-serif;
+    --ha-font-mono:   'Space Mono', monospace;
+    --ha-text-primary:   #1a1a1a;
+    --ha-text-secondary: #888888;
+    --ha-text-link:      #185FA5;
+
+    /* radius */
+    --ha-radius-sm:  8px;
+    --ha-radius-md:  12px;
+    --ha-radius-pill: 20px;
+
+    /* spacing */
+    --ha-topbar-px:   16px;
+    --ha-topbar-py:   14px;
+    --ha-main-px:     16px;
+    --ha-main-py:     16px;
+    --ha-main-gap:    14px;
+    --ha-card-px:     14px;
+    --ha-card-py:     12px;
+    --ha-sidebar-w:   230px;
+
+    /* stat icon fills */
+    --ha-icon-teal-bg:   #E1F5EE;
+    --ha-icon-teal-fg:   #0F6E56;
+    --ha-icon-blue-bg:   #E6F1FB;
+    --ha-icon-blue-fg:   #185FA5;
+    --ha-icon-amber-bg:  #FAEEDA;
+    --ha-icon-amber-fg:  #854F0B;
+    --ha-icon-coral-bg:  #FAECE7;
+    --ha-icon-coral-fg:  #993C1D;
+
+    /* badge fills */
+    --ha-badge-occupied-bg:    #FAECE7;
+    --ha-badge-occupied-fg:    #993C1D;
+    --ha-badge-vacant-bg:      #E1F5EE;
+    --ha-badge-vacant-fg:      #0F6E56;
+    --ha-badge-maintenance-bg: #ffe0ae;
+    --ha-badge-maintenance-fg: #854F0B;
+
+    /* transitions */
+    --ha-transition-fast: 0.12s ease;
+    --ha-transition-med:  0.2s ease;
+    --ha-transition-slow: 0.25s ease;
+}
+
+
+/* ══════════════════════════════════════════
+   Reset
+   ══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--ha-font-sans);
+    background: var(--ha-page-bg);
+    color: var(--ha-text-primary);
+}
+
+
+/* ══════════════════════════════════════════
+   Layout shell
+   ══════════════════════════════════════════ */
+.ha-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ha-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+/* ══════════════════════════════════════════
+   Top bar  (mobile)
+   ══════════════════════════════════════════ */
+.ha-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ha-topbar-py) var(--ha-topbar-px);
+    background: var(--ha-brand-bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ha-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--ha-menu-btn-bg);
+    border: 0.5px solid var(--ha-menu-btn-border);
+    border-radius: var(--ha-radius-sm);
+    color: rgba(255,255,255,0.5);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background var(--ha-transition-fast), color var(--ha-transition-fast);
+}
+
+.ha-sidebar-toggle:hover { background: var(--ha-menu-btn-hover-bg); color: #fff; }
+
+.ha-sidebar.ha-collapsed { width: 60px; }
+.ha-sidebar.ha-collapsed .ha-brand-name,
+.ha-sidebar.ha-collapsed .ha-brand-tag,
+.ha-sidebar.ha-collapsed .ha-sidebar-nav-item span,
+.ha-sidebar.ha-collapsed .ha-sidebar-nav-item { justify-content: center; padding: 11px 0; }
+.ha-sidebar.ha-collapsed .ha-sidebar-brand { justify-content: center; padding: 0 0 24px; }
+.ha-sidebar.ha-collapsed .ha-brand-name,
+.ha-sidebar.ha-collapsed .ha-brand-tag { display: none; }
+.ha-sidebar.ha-collapsed .ha-nav-icon { width: auto; font-size: 20px; }
+
+/* ══════════════════════════════════════════
+   Brand lockup
+   ══════════════════════════════════════════ */
+.ha-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.ha-brand-name {
+    font-family: var(--ha-font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.03em;
+}
+
+.ha-brand-tag {
+    font-size: 10px;
+    color: var(--ha-brand-accent);
+    background: var(--ha-brand-accent-fill);
+    padding: 2px 7px;
+    border-radius: var(--ha-radius-pill);
+    font-weight: 500;
+    border: 0.5px solid var(--ha-brand-accent-ring);
+}
+
+
+/* ══════════════════════════════════════════
+   Menu button
+   ══════════════════════════════════════════ */
+.ha-menu-btn {
+    background: var(--ha-menu-btn-bg);
+    border: 0.5px solid var(--ha-menu-btn-border);
+    border-radius: var(--ha-radius-sm);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    font-size: 20px;
+    transition: background var(--ha-transition-fast);
+    flex-shrink: 0;
+}
+
+.ha-menu-btn:hover { background: var(--ha-menu-btn-hover-bg); }
+
+
+/* ══════════════════════════════════════════
+   Drawer  (mobile)
+   ══════════════════════════════════════════ */
+.ha-drawer {
+    background: var(--ha-brand-bg);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height var(--ha-transition-slow);
+    border-bottom: 0.5px solid var(--ha-sidebar-divider);
+}
+
+.ha-drawer.ha-open { max-height: 400px; }
+
+.ha-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px var(--ha-topbar-px);
+    color: var(--ha-sidebar-item-color);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--ha-sidebar-sub-divider);
+    transition: background var(--ha-transition-fast), color var(--ha-transition-fast);
+}
+
+.ha-drawer-item:hover,
+.ha-drawer-item.ha-active {
+    background: var(--ha-sidebar-item-hover-bg);
+    color: var(--ha-sidebar-item-hover-text);
+}
+
+.ha-drawer-item.ha-active .ha-nav-icon { color: var(--ha-brand-accent); }
+
+
+/* ══════════════════════════════════════════
+   Shared nav icon
+   ══════════════════════════════════════════ */
+.ha-nav-icon {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.35);
+    transition: color var(--ha-transition-fast);
+}
+
+
+/* ══════════════════════════════════════════
+   Desktop sidebar
+   ══════════════════════════════════════════ */
+.ha-sidebar { display: none; }
+
+.ha-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 20px 24px;
+    border-bottom: 0.5px solid var(--ha-sidebar-divider);
+    margin-bottom: 8px;
+}
+
+.ha-sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    color: var(--ha-sidebar-item-color);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background var(--ha-transition-fast), color var(--ha-transition-fast);
+}
+
+.ha-sidebar-nav-item:hover,
+.ha-sidebar-nav-item.ha-active {
+    background: var(--ha-sidebar-item-hover-bg);
+    color: var(--ha-sidebar-item-hover-text);
+}
+
+.ha-sidebar-nav-item.ha-active .ha-nav-icon { color: var(--ha-brand-accent); }
+
+
+/* ══════════════════════════════════════════
+   Desktop page header
+   ══════════════════════════════════════════ */
+.ha-desktop-header { display: none; }
+
+.ha-desktop-header-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ha-text-primary);
+}
+
+ /* ── Content scroll area ─── */
+        .content {
+          flex: 1;
+          overflow-y: auto;
+          padding: var(--ha-main-py) var(--ha-main-px);
+          display: flex;
+          flex-direction: column;
+          gap: var(--ha-main-gap);
+        }
+
+        .content::-webkit-scrollbar { width: 5px; }
+        .content::-webkit-scrollbar-track { background: transparent; }
+        .content::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 4px; }
+
+        /* ── Stat cards ─── */
+        .stat-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: var(--ha-main-gap);
+        }
+
+        .stat-card {
+          background: var(--ha-card-bg);
+          border: 1px solid var(--ha-card-border);
+          border-radius: var(--ha-radius-md);
+          padding: var(--ha-card-py) var(--ha-card-px);
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .stat-card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .stat-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: var(--ha-radius-sm);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          flex-shrink: 0;
+        }
+
+        .stat-icon.teal  { background: var(--ha-icon-teal-bg);  color: var(--ha-icon-teal-fg); }
+        .stat-icon.blue  { background: var(--ha-icon-blue-bg);  color: var(--ha-icon-blue-fg); }
+        .stat-icon.amber { background: var(--ha-icon-amber-bg); color: var(--ha-icon-amber-fg);}
+        .stat-icon.coral { background: var(--ha-icon-coral-bg); color: var(--ha-icon-coral-fg);}
+
+        .stat-delta {
+          font-size: 11px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 20px;
+        }
+
+        .stat-delta.up   { background: var(--ha-badge-vacant-bg);   color: var(--ha-badge-vacant-fg); }
+        .stat-delta.down { background: var(--ha-badge-occupied-bg); color: var(--ha-badge-occupied-fg); }
+        .stat-delta.warn { background: var(--ha-badge-maintenance-bg); color: var(--ha-badge-maintenance-fg); }
+
+        .stat-value {
+          font-size: 26px;
+          font-weight: 600;
+          color: var(--ha-text-primary);
+          letter-spacing: -0.5px;
+          line-height: 1;
+        }
+
+        .stat-label {
+          font-size: 12px;
+          color: var(--ha-text-secondary);
+          margin-top: 3px;
+        }
+
+        /* ── Two-col row ─── */
+        .row-2 {
+          display: grid;
+          grid-template-columns: 1fr 340px;
+          gap: var(--ha-main-gap);
+          align-items: start;
+        }
+
+        /* ── Card base ─── */
+        .card {
+          background: var(--ha-card-bg);
+          border: 1px solid var(--ha-card-border);
+          border-radius: var(--ha-radius-md);
+          overflow: hidden;
+        }
+
+        .card-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 14px var(--ha-card-px);
+          border-bottom: 1px solid var(--ha-section-border);
+        }
+
+        .card-title {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--ha-text-primary);
+          letter-spacing: -0.1px;
+        }
+
+        .card-sub {
+          font-size: 11px;
+          color: var(--ha-text-secondary);
+          margin-top: 1px;
+        }
+
+        .card-action {
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--ha-text-link);
+          text-decoration: none;
+          cursor: pointer;
+          transition: opacity var(--ha-transition-fast);
+        }
+        .card-action:hover { opacity: 0.75; }
+
+
+
+        /* ── Room status widget ─── */
+        .room-status-body {
+          padding: 14px var(--ha-card-px);
+        }
+
+        .room-grid {
+          display: grid;
+          grid-template-columns: repeat(10, 1fr);
+          gap: 6px;
+          margin-bottom: 14px;
+        }
+
+        .room-cell {
+          aspect-ratio: 1;
+          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          font-weight: 600;
+          cursor: default;
+          transition: opacity var(--ha-transition-fast);
+          font-family: var(--ha-font-mono);
+        }
+
+        .room-cell:hover { opacity: 0.75; }
+
+        .room-cell.occupied    { background: var(--ha-badge-occupied-bg);    color: var(--ha-badge-occupied-fg); }
+        .room-cell.vacant      { background: var(--ha-badge-vacant-bg);      color: var(--ha-badge-vacant-fg); }
+        .room-cell.maintenance { background: var(--ha-badge-maintenance-bg); color: var(--ha-badge-maintenance-fg); }
+
+        .room-legend {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          padding-top: 12px;
+          border-top: 1px solid var(--ha-row-border);
+        }
+
+        .room-legend-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .room-legend-left {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 12px;
+          color: var(--ha-text-secondary);
+        }
+
+        .room-legend-swatch {
+          width: 10px;
+          height: 10px;
+          border-radius: 3px;
+        }
+
+        .room-legend-count {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--ha-text-primary);
+        }
+
+        /* ── Recent bookings table ─── */
+        .bookings-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 13px;
+        }
+
+        .bookings-table th {
+          text-align: left;
+          font-size: 11px;
+          font-weight: 600;
+          color: var(--ha-text-secondary);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          padding: 10px var(--ha-card-px);
+          border-bottom: 1px solid var(--ha-row-border);
+          background: var(--ha-page-bg);
+        }
+
+        .bookings-table td {
+          padding: 11px var(--ha-card-px);
+          border-bottom: 1px solid var(--ha-row-border);
+          vertical-align: middle;
+        }
+
+        .bookings-table tr:last-child td { border-bottom: none; }
+
+        .bookings-table tbody tr {
+          transition: background var(--ha-transition-fast);
+        }
+
+        .bookings-table tbody tr:hover {
+          background: rgba(0,0,0,0.018);
+        }
+
+        .guest-cell {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+        }
+
+        .guest-avatar {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          font-weight: 600;
+          flex-shrink: 0;
+        }
+
+        .guest-name {
+          font-weight: 500;
+          color: var(--ha-text-primary);
+        }
+
+        .room-num {
+          font-family: var(--ha-font-mono);
+          font-size: 12px;
+          color: var(--ha-text-secondary);
+          background: var(--ha-page-bg);
+          border: 1px solid var(--ha-card-border);
+          padding: 2px 8px;
+          border-radius: 4px;
+        }
+
+        .date-cell {
+          color: var(--ha-text-secondary);
+          font-size: 12px;
+        }
+
+        .status-badge {
+          display: inline-block;
+          padding: 3px 10px;
+          border-radius: 20px;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .status-badge.occupied    { background: var(--ha-badge-occupied-bg);    color: var(--ha-badge-occupied-fg); }
+        .status-badge.vacant      { background: var(--ha-badge-vacant-bg);      color: var(--ha-badge-vacant-fg); }
+        .status-badge.maintenance { background: var(--ha-badge-maintenance-bg); color: var(--ha-badge-maintenance-fg); }
+        .status-badge.confirmed   { background: var(--ha-icon-blue-bg);         color: var(--ha-icon-blue-fg); }
+
+        .amount-cell {
+          font-family: var(--ha-font-mono);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--ha-text-primary);
+        }
+
+        /* ── Bottom row ─── */
+        .row-3 {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: var(--ha-main-gap);
+        }
+
+
+/* ══════════════════════════════════════════
+   Page header block
+   ══════════════════════════════════════════ */
+.ha-page-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ha-text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.ha-page-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ha-text-primary);
+}
+
+
+/* ══════════════════════════════════════════
+   Main content area
+   ══════════════════════════════════════════ */
+.ha-main {
+    padding: var(--ha-main-py) var(--ha-main-px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ha-main-gap);
+}
+
+
+/* ══════════════════════════════════════════
+   Stat grid
+   ══════════════════════════════════════════ */
+.ha-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ha-stat-card {
+    background: var(--ha-card-bg);
+    border: 0.5px solid var(--ha-card-border);
+    border-radius: var(--ha-radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ha-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--ha-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.ha-stat-icon-teal  { background: var(--ha-icon-teal-bg);  color: var(--ha-icon-teal-fg);  }
+.ha-stat-icon-blue  { background: var(--ha-icon-blue-bg);  color: var(--ha-icon-blue-fg);  }
+.ha-stat-icon-amber { background: var(--ha-icon-amber-bg); color: var(--ha-icon-amber-fg); }
+.ha-stat-icon-coral { background: var(--ha-icon-coral-bg); color: var(--ha-icon-coral-fg); }
+
+.ha-stat-value {
+    font-family: var(--ha-font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ha-text-primary);
+    line-height: 1;
+}
+
+.ha-stat-label {
+    font-size: 12px;
+    color: var(--ha-text-secondary);
+}
+
+
+/* ══════════════════════════════════════════
+   Section card
+   ══════════════════════════════════════════ */
+.ha-section-card {
+    background: var(--ha-card-bg);
+    border: 0.5px solid var(--ha-card-border);
+    border-radius: var(--ha-radius-md);
+    overflow: hidden;
+}
+
+.ha-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ha-card-py) var(--ha-card-px);
+    border-bottom: 0.5px solid var(--ha-section-border);
+}
+
+.ha-section-head-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ha-text-primary);
+}
+
+.ha-section-link {
+    font-size: 12px;
+    color: var(--ha-text-link);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.ha-section-link:hover { text-decoration: underline; }
+
+
+/* ══════════════════════════════════════════
+   Room rows
+   ══════════════════════════════════════════ */
+.ha-room-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px var(--ha-card-px);
+    border-bottom: 0.5px solid var(--ha-row-border);
+}
+
+.ha-room-row:last-child { border-bottom: none; }
+
+.ha-room-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ha-room-num {
+    font-family: var(--ha-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ha-text-primary);
+    min-width: 36px;
+}
+
+.ha-room-type {
+    font-size: 12px;
+    color: var(--ha-text-secondary);
+}
+
+
+/* ══════════════════════════════════════════
+   Badges
+   ══════════════════════════════════════════ */
+.ha-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: var(--ha-radius-pill);
+}
+
+.ha-badge-occupied    { background: var(--ha-badge-occupied-bg);    color: var(--ha-badge-occupied-fg);    }
+.ha-badge-vacant      { background: var(--ha-badge-vacant-bg);      color: var(--ha-badge-vacant-fg);      }
+.ha-badge-maintenance { background: var(--ha-badge-maintenance-bg); color: var(--ha-badge-maintenance-fg); }
+
+
+/* ══════════════════════════════════════════
+   FAB
+   ══════════════════════════════════════════ */
+.ha-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ha-brand-bg);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: var(--ha-radius-pill);
+    text-decoration: none;
+    align-self: flex-start;
+    border: 0.5px solid var(--ha-menu-btn-border);
+    transition: opacity var(--ha-transition-fast);
+}
+
+.ha-fab:hover { opacity: 0.85; color: #fff; }
+
+.ha-fab i {
+    font-size: 16px;
+    color: var(--ha-brand-accent);
+}
+
+
+/* ══════════════════════════════════════════
+   Desktop breakpoint  (≥ 768px)
+   ══════════════════════════════════════════ */
+@media (min-width: 768px) {
+    .ha-topbar,
+    .ha-drawer { display: none !important; }
+
+    .ha-sidebar {
+        display: flex;
+        flex-direction: column;
+        width: var(--ha-sidebar-w);
+        background: var(--ha-brand-bg);
+        min-height: 100vh;
+        padding: 24px 0;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    .ha-desktop-header {
+        display: flex;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 0.5px solid var(--ha-header-border);
+        background: var(--ha-card-bg);
+    }
+
+    .ha-main {
+        padding: 24px;
+    }
+}
+
+/* ══════════════════════════════════════════
+   room-list.css
+   Depends on admin-layout.css for :root tokens
+   ══════════════════════════════════════════ */
+
+/* ── Page header ── */
+.rl-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rl-page-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ha-text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.rl-page-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ha-text-primary);
+    line-height: 1.2;
+}
+
+/* ── Add-room FAB ── */
+.rl-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--ha-brand-bg);
+    color: #fff;
+    font-family: var(--ha-font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: var(--ha-radius-pill);
+    text-decoration: none;
+    border: 0.5px solid var(--ha-menu-btn-border);
+    transition: opacity var(--ha-transition-fast);
+    white-space: nowrap;
+}
+
+.rl-fab:hover { opacity: 0.85; color: #fff; }
+
+.rl-fab i {
+    font-size: 14px;
+    color: var(--ha-brand-accent);
+}
+
+/* ── Section card wrapper ── */
+.rl-card {
+    background: var(--ha-card-bg);
+    border: 0.5px solid var(--ha-card-border);
+    border-radius: var(--ha-radius-md);
+    overflow: hidden;
+}
+
+/* ── Table ── */
+.rl-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.rl-table thead tr {
+    background: var(--ha-brand-bg);
+}
+
+.rl-table thead th {
+    font-family: var(--ha-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 13px 14px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: none;
+}
+
+.rl-table tbody tr {
+    border-bottom: 0.5px solid var(--ha-row-border);
+    transition: background var(--ha-transition-fast);
+}
+
+.rl-table tbody tr:last-child { border-bottom: none; }
+
+.rl-table tbody tr:hover { background: rgba(0, 0, 0, 0.02); }
+
+.rl-table td {
+    padding: 12px 14px;
+    color: var(--ha-text-primary);
+    vertical-align: middle;
+}
+
+/* ── ID cell ── */
+.rl-id {
+    font-family: var(--ha-font-mono);
+    font-size: 12px;
+    color: var(--ha-text-secondary);
+}
+
+/* ── Room number ── */
+.rl-room-num {
+    font-family: var(--ha-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ha-text-primary);
+}
+
+/* ── Type pill ── */
+.rl-type {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-icon-blue-bg);
+    color: var(--ha-icon-blue-fg);
+}
+
+/* ── Price ── */
+.rl-price {
+    font-family: var(--ha-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ha-text-primary);
+}
+
+/* ── Capacity ── */
+.rl-capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--ha-text-secondary);
+}
+
+.rl-capacity i { font-size: 11px; }
+
+/* ── Description ── */
+.rl-desc {
+    display: block;
+    font-size: 12px;
+    color: var(--ha-text-secondary);
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rl-desc.expanded {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+}
+
+.rl-view-btn {
+    font-size: 12px;
+    text-decoration: none;
+}
+/* ── Images ── */
+.rl-images {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.rl-img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: var(--ha-radius-sm);
+    border: 0.5px solid var(--ha-card-border);
+}
+
+/* ── Action buttons ── */
+.rl-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--ha-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: var(--ha-radius-sm);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity var(--ha-transition-fast), transform var(--ha-transition-fast);
+    white-space: nowrap;
+}
+
+.rl-btn:hover  { opacity: 0.82; transform: translateY(-1px); }
+.rl-btn:active { transform: translateY(0); }
+
+.rl-btn-edit {
+    background: var(--ha-icon-blue-bg);
+    color: var(--ha-icon-blue-fg);
+}
+
+.rl-btn-delete {
+    background: var(--ha-badge-occupied-bg);
+    color: var(--ha-badge-occupied-fg);
+}
+
+/* ── Empty state ── */
+.rl-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--ha-text-secondary);
+    font-size: 13px;
+}
+
+.rl-empty i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+    opacity: 0.35;
+}
+
+/* ── Toast ── */
+.rl-toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+}
+
+.rl-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ha-brand-bg);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: var(--ha-radius-md);
+    border: 0.5px solid rgba(74, 222, 158, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    max-width: 320px;
+}
+
+.rl-toast.rl-toast-show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.rl-toast-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ha-brand-accent-fill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rl-toast-icon i {
+    font-size: 12px;
+    color: var(--ha-brand-accent);
+}
+
+.rl-toast-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    transition: color var(--ha-transition-fast);
+    flex-shrink: 0;
+}
+
+.rl-toast-close:hover { color: #fff; }
+
+
+ /* ── Add and Edit Rooom ─────────────────────────── */
+        .rf-shell {
+          max-width: 100%;
+        }
+
+        /* ── Page heading ─────────────────────────── */
+        .rf-heading {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 28px;
+        }
+
+        .rf-heading-accent {
+          width: 4px;
+          height: 28px;
+          background: var(--ha-brand-accent);
+          border-radius: 2px;
+          flex-shrink: 0;
+        }
+
+        .rf-heading h2 {
+          font-family: var(--ha-font-sans);
+          font-size: 22px;
+          font-weight: 600;
+          color: var(--ha-text-primary);
+          letter-spacing: -0.3px;
+        }
+
+        /* ── Card ─────────────────────────────────── */
+        .rf-card {
+          background: var(--ha-card-bg);
+          border: 1px solid var(--ha-card-border);
+          border-radius: var(--ha-radius-md);
+          overflow: hidden;
+        }
+
+        .rf-card-body {
+          padding: 28px 28px 32px;
+        }
+
+        /* ── Section dividers ─────────────────────── */
+        .rf-section-label {
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--ha-text-secondary);
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--ha-section-border);
+          margin-bottom: 20px;
+          margin-top: 28px;
+        }
+
+        .rf-section-label:first-child {
+          margin-top: 0;
+        }
+
+        /* ── Two-col grid ─────────────────────────── */
+        .rf-grid-2 {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        /* ── Form field ───────────────────────────── */
+        .rf-field {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .rf-label {
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--ha-text-secondary);
+          letter-spacing: 0.01em;
+        }
+
+        .rf-control {
+          width: 100%;
+          font-family: var(--ha-font-sans);
+          font-size: 14px;
+          color: var(--ha-text-primary);
+          background: var(--ha-page-bg);
+          border: 1px solid var(--ha-card-border);
+          border-radius: var(--ha-radius-sm);
+          padding: 9px 12px;
+          outline: none;
+          transition:
+            border-color var(--ha-transition-fast),
+            box-shadow var(--ha-transition-fast),
+            background var(--ha-transition-fast);
+          appearance: none;
+          -webkit-appearance: none;
+        }
+
+        .rf-control:hover {
+          border-color: rgba(0,0,0,0.18);
+        }
+
+        .rf-control:focus {
+          border-color: var(--ha-brand-accent);
+          box-shadow: 0 0 0 3px var(--ha-brand-accent-ring);
+          background: #fff;
+        }
+
+        .rf-control.is-invalid {
+          border-color: #e05252;
+          box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.15);
+        }
+
+        textarea.rf-control {
+          resize: vertical;
+          min-height: 88px;
+          line-height: 1.55;
+        }
+
+        select.rf-control {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 12px center;
+          padding-right: 32px;
+          cursor: pointer;
+        }
+
+        /* ── Inline error ─────────────────────────── */
+        .rf-error {
+          font-size: 12px;
+          color: #e05252;
+          margin-top: 2px;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .rf-error::before {
+          content: '';
+          display: inline-block;
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: #e05252;
+          flex-shrink: 0;
+        }
+
+        /* ── Image upload area ────────────────────── */
+        .rf-image-existing {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-bottom: 12px;
+        }
+
+        .rf-image-thumb {
+          width: 72px;
+          height: 72px;
+          border-radius: var(--ha-radius-sm);
+          object-fit: cover;
+          border: 2px solid var(--ha-card-border);
+          transition: border-color var(--ha-transition-fast);
+        }
+
+        .rf-image-thumb:hover {
+          border-color: var(--ha-brand-accent);
+        }
+
+        .rf-upload-zone {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          border: 1.5px dashed var(--ha-card-border);
+          border-radius: var(--ha-radius-sm);
+          padding: 14px 16px;
+          background: var(--ha-page-bg);
+          cursor: pointer;
+          transition:
+            border-color var(--ha-transition-fast),
+            background var(--ha-transition-fast);
+          position: relative;
+        }
+
+        .rf-upload-zone:hover {
+          border-color: var(--ha-brand-accent);
+          background: var(--ha-brand-accent-fill);
+        }
+
+        .rf-upload-zone input[type="file"] {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+          cursor: pointer;
+          width: 100%;
+          height: 100%;
+        }
+
+        .rf-upload-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: var(--ha-radius-sm);
+          background: var(--ha-brand-accent-fill);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .rf-upload-icon svg {
+          width: 18px;
+          height: 18px;
+          color: var(--ha-brand-accent);
+          stroke: var(--ha-brand-accent);
+        }
+
+        .rf-upload-text p {
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--ha-text-primary);
+        }
+
+        .rf-upload-text span {
+          font-size: 12px;
+          color: var(--ha-text-secondary);
+        }
+
+        /* ── New previews ─────────────────────────── */
+        .rf-preview {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-top: 10px;
+        }
+
+        .rf-preview img {
+          width: 72px;
+          height: 72px;
+          object-fit: cover;
+          border-radius: var(--ha-radius-sm);
+          border: 2px solid var(--ha-brand-accent);
+        }
+
+        /* ── Submit button ────────────────────────── */
+        .rf-footer {
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          padding-top: 24px;
+          margin-top: 4px;
+          border-top: 1px solid var(--ha-section-border);
+        }
+
+        .rf-btn {
+          font-family: var(--ha-font-sans);
+          font-size: 14px;
+          font-weight: 500;
+          border-radius: var(--ha-radius-pill);
+          padding: 9px 22px;
+          cursor: pointer;
+          border: none;
+          transition:
+            background var(--ha-transition-fast),
+            transform var(--ha-transition-fast),
+            box-shadow var(--ha-transition-fast);
+          letter-spacing: 0.01em;
+        }
+
+        .rf-btn-primary {
+          background: var(--ha-brand-bg);
+          color: #fff;
+        }
+
+        .rf-btn-primary:hover {
+          background: #1c2d3e;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(15, 25, 35, 0.18);
+        }
+
+        .rf-btn-primary:active {
+          transform: translateY(0);
+        }
+
+        /* ── Alert ─────────────────────────────────── */
+        .rf-alert {
+          margin-top: 16px;
+          padding: 12px 16px;
+          border-radius: var(--ha-radius-sm);
+          background: var(--ha-badge-occupied-bg);
+          color: var(--ha-badge-occupied-fg);
+          font-size: 13px;
+          border-left: 3px solid var(--ha-badge-occupied-fg);
+        }
+
+        /* ── Checkbox toggle ──────────────────────── */
+        .rf-bool-group {
+          display: flex;
+          gap: 8px;
+        }
+
+        .rf-bool-option {
+          position: relative;
+        }
+
+        .rf-bool-option input[type="radio"] {
+          position: absolute;
+          opacity: 0;
+          width: 0;
+        }
+
+        .rf-bool-option label {
+          display: inline-block;
+          padding: 7px 18px;
+          border-radius: var(--ha-radius-pill);
+          border: 1px solid var(--ha-card-border);
+          background: var(--ha-page-bg);
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--ha-text-secondary);
+          cursor: pointer;
+          transition:
+            background var(--ha-transition-fast),
+            border-color var(--ha-transition-fast),
+            color var(--ha-transition-fast);
+          user-select: none;
+        }
+
+        .rf-bool-option input[type="radio"]:checked + label {
+          background: var(--ha-brand-accent-fill);
+          border-color: var(--ha-brand-accent);
+          color: #0d6a52;
+        }
+
+        .rf-bool-option label:hover {
+          border-color: rgba(0,0,0,0.2);
+          background: #f0efeb;
+        }
+
+        /* ── Responsive ───────────────────────────── */
+        @media (max-width: 520px) {
+          .rf-grid-2 { grid-template-columns: 1fr; }
+          .rf-card-body { padding: 20px 16px 24px; }
+        }
+
+/*------------------Room Detail Modal------------------------------*/
+.ha-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.ha-modal.hidden {
+    display: none;
+}
+
+.ha-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.ha-modal-content {
+    background: var(--ha-card-bg);
+    padding: 16px;
+    border-radius: var(--ha-radius-md);
+    width: 420px;
+    z-index: 2;
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Admin Panel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+
+</head>
+
+<body>
+
+<div th:fragment="layout(content)">
+    <div class="ha-layout">
+
+        <!-- Desktop sidebar -->
+        <aside class="ha-sidebar">
+
+            <div class="ha-sidebar-brand">
+                <span class="ha-brand-name">HostelHub</span>
+                <span class="ha-brand-tag">admin</span>
+                <button class="ha-sidebar-toggle" id="haSidebarToggle" onclick="haToggleSidebar()">
+                    <i class="ti ti-layout-sidebar-left-collapse"></i>
+                </button>
+            </div>
+            <nav>
+                <a class="ha-sidebar-nav-item" href="/admin/dashboard">
+                    <i class="ti ti-layout-dashboard ha-nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="ha-sidebar-nav-item" href="/admin/rooms">
+                    <i aria-hidden="true" class="ti ti-door ha-nav-icon"></i>
+                    Rooms
+                </a>
+                <a class="ha-sidebar-nav-item" href="/admin/rooms/add">
+                    <i aria-hidden="true" class="ti ti-plus ha-nav-icon"></i>
+                    Add room
+                </a>
+                <a class="ha-sidebar-nav-item" href="/admin/students">
+                    <i aria-hidden="true" class="ti ti-user ha-nav-icon"></i>
+                    Students
+                </a>
+                <a class="ha-sidebar-nav-item" href="/admin/students/register">
+                    <i aria-hidden="true" class="ti ti-user-plus ha-nav-icon"></i>
+                    Add Student
+                </a>
+            </nav>
+        </aside>
+
+        <div class="ha-body">
+
+            <!-- Mobile top bar -->
+            <header class="ha-topbar">
+                <a class="ha-brand" href="/admin/dashboard">
+                    <div class="ha-brand-dot"></div>
+                    <span class="ha-brand-name">Hostel</span>
+                    <span class="ha-brand-tag">admin</span>
+                </a>
+                <button aria-expanded="false" aria-label="Toggle navigation" class="ha-menu-btn" id="haMenuBtn"
+                        onclick="haToggleDrawer()">
+                    <i aria-hidden="true" class="ti ti-menu-2"></i>
+                </button>
+            </header>
+
+            <!-- Mobile drawer -->
+            <nav class="ha-drawer" id="haDrawer">
+                <a class="ha-drawer-item ha-active" href="/admin/dashboard">
+                    <i aria-hidden="true" class="ti ti-layout-dashboard ha-nav-icon"></i>
+                    Dashboard
+                </a>
+                <a class="ha-drawer-item" href="/admin/rooms">
+                    <i aria-hidden="true" class="ti ti-door ha-nav-icon"></i>
+                    Rooms
+                </a>
+                <a class="ha-drawer-item" href="/admin/rooms/add">
+                    <i aria-hidden="true" class="ti ti-plus ha-nav-icon"></i>
+                    Add room
+                </a>
+                <a class="ha-drawer-item" href="/admin/students">
+                    <i aria-hidden="true" class="ti ti-user ha-nav-icon"></i>
+                    Students
+                </a>
+                <a class="ha-drawer-item" href="/admin/students/register">
+                    <i aria-hidden="true" class="ti ti-user-plus ha-nav-icon"></i>
+                    Add Student
+                </a>
+            </nav>
+
+            <!-- Desktop page header -->
+            <div class="ha-desktop-header">
+                <span class="ha-desktop-header-title">Admin Dashboard</span>
+                <a class="card-action ms-auto" href="/">Back to Website →</a>
+
+            </div>
+
+            <!-- Dynamic content slot -->
+            <main class="ha-main">
+                <div th:replace="~{${content}}"></div>
+            </main>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    function haToggleSidebar() {
+
+        const sidebar = document.querySelector('.ha-sidebar');
+
+        sidebar.classList.toggle('ha-collapsed');
+    }
+
+    function haToggleDrawer() {
+
+        var drawer = document.getElementById('haDrawer');
+
+        var btn = document.getElementById('haMenuBtn');
+
+        var isOpen = drawer.classList.toggle('ha-open');
+
+        btn.setAttribute('aria-expanded', isOpen);
+    }
+
+    document.addEventListener('click', function(e) {
+
+        var drawer = document.getElementById('haDrawer');
+
+        var btn = document.getElementById('haMenuBtn');
+
+        if (
+            drawer &&
+            btn &&
+            !drawer.contains(e.target) &&
+            !btn.contains(e.target)
+        ) {
+
+            drawer.classList.remove('ha-open');
+
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // Auto active menu
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const path = window.location.pathname;
+
+        document.querySelectorAll('.ha-sidebar-nav-item, .ha-drawer-item')
+            .forEach(function (link) {
+
+            link.classList.remove('ha-active');
+
+            if (link.getAttribute('href') === path) {
+
+                link.classList.add('ha-active');
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

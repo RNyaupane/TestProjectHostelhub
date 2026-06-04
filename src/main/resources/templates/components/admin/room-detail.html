@@ -1,0 +1,33 @@
+<div class="ha-modal hidden" id="roomDetailModal">
+
+    <div class="ha-modal-overlay" onclick="closeRoomModal()"></div>
+
+    <div class="ha-modal-content">
+
+        <div class="ha-modal-header">
+            <h3>Room Details</h3>
+            <button class="ha-modal-close" onclick="closeRoomModal()">×</button>
+        </div>
+
+        <div class="ha-modal-body">
+
+            <p><b>ID:</b> <span id="m-id"></span></p>
+            <p><b>Room Number:</b> <span id="m-roomNumber"></span></p>
+            <p><b>Type:</b> <span id="m-type"></span></p>
+            <p><b>Price:</b> Rs <span id="m-price"></span></p>
+            <p><b>Capacity:</b> <span id="m-capacity"></span></p>
+
+            <p>
+                <b>Status:</b>
+                <span class="status-badge" id="m-status"></span>
+            </p>
+
+            <p>
+                <b>Description:</b><br>
+                <span id="m-description"></span>
+            </p>
+
+        </div>
+
+    </div>
+</div>

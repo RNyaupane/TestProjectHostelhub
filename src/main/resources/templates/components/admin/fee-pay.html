@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Pay Monthly Fee</h5>
+        <a class="btn btn-sm btn-outline-secondary"
+           th:href="@{/admin/students/{id}(id=${student.id})}">← Back</a>
+    </div>
+
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card p-4" style="max-width: 500px;">
+        <p class="text-muted mb-3">Student: <strong th:text="${student.fullName}"></strong></p>
+
+        <form enctype="multipart/form-data" method="post" th:action="@{/admin/fees/save}">
+            <input name="studentId" th:value="${student.id}" type="hidden">
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label">Month *</label>
+                    <select class="form-select" name="month" required>
+                        <option value="">Select</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Year *</label>
+                    <input class="form-control" name="year" required
+                           type="number" value="2025">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Amount (Rs.) *</label>
+                    <input class="form-control" name="amount" placeholder="Enter amount"
+                           required type="number">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Payment Mode *</label>
+                    <select class="form-select" name="paymentMode" onchange="toggleScreenshot(this.value)"
+                            required>
+                        <option value="">Select</option>
+                        <option value="CASH">Cash</option>
+                        <option value="SCREENSHOT">Screenshot</option>
+                    </select>
+                </div>
+                <div class="col-12" id="screenshotDiv" style="display:none;">
+                    <label class="form-label">Payment Screenshot</label>
+                    <input accept="image/*" class="form-control" name="screenshot" type="file">
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-3" type="submit">Save Payment</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleScreenshot(value) {
+            document.getElementById('screenshotDiv').style.display =
+                value === 'SCREENSHOT' ? 'block' : 'none';
+        }
+    </script>
+
+</div>
+</body>
+</html>

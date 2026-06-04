@@ -1,0 +1,222 @@
+<section class="rf-shell">
+
+    <!-- Heading -->
+    <div class="rf-heading">
+        <div class="rf-heading-accent"></div>
+        <h2 th:text="${formTitle}">Room</h2>
+    </div>
+
+    <!-- Card -->
+    <div class="rf-card">
+        <div class="rf-card-body">
+
+            <form enctype="multipart/form-data"
+                  method="post"
+                  th:action="${formAction}"
+                  th:object="${room}">
+
+                <!-- Hidden ID -->
+                <input th:field="*{id}" type="hidden">
+
+                <!-- ── Section: Identity ──────────────────── -->
+                <p class="rf-section-label">Room identity</p>
+
+                <div class="rf-grid-2">
+                    <!-- Room Number -->
+                    <div class="rf-field">
+                        <label class="rf-label">Room number</label>
+                        <input class="rf-control"
+                               placeholder="e.g. 204"
+                               th:classappend="${#fields.hasErrors('roomNumber')}? 'is-invalid'"
+                               th:field="*{roomNumber}"
+                               type="text">
+                        <span class="rf-error" th:errors="*{roomNumber}"
+                              th:if="${#fields.hasErrors('roomNumber')}"></span>
+                    </div>
+
+                    <!-- Floor -->
+                    <div class="rf-field">
+                        <label class="rf-label">Floor</label>
+                        <input class="rf-control"
+                               placeholder="e.g. 2"
+                               th:classappend="${#fields.hasErrors('floor')}? 'is-invalid'"
+                               th:field="*{floor}"
+                               type="text">
+                        <span class="rf-error" th:errors="*{floor}" th:if="${#fields.hasErrors('floor')}"></span>
+                    </div>
+                </div>
+
+                <!-- ── Section: Classification ───────────── -->
+                <p class="rf-section-label" style="margin-top:24px;">Classification</p>
+
+                <div class="rf-grid-2" style="margin-bottom:16px;">
+                    <!-- Room Type -->
+                    <div class="rf-field">
+                        <label class="rf-label">Room type</label>
+                        <select class="rf-control"
+                                th:classappend="${#fields.hasErrors('type')}? 'is-invalid'"
+                                th:field="*{type}">
+                            <option th:each="type : ${types}"
+                                    th:text="${#strings.capitalize(#strings.toLowerCase(type.name()))}"
+                                    th:value="${type.name()}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Room Status -->
+                    <div class="rf-field">
+                        <label class="rf-label">Status</label>
+                        <select class="rf-control"
+                                th:classappend="${#fields.hasErrors('status')}? 'is-invalid'"
+                                th:field="*{status}">
+                            <option th:each="status : ${statuses}"
+                                    th:text="${#strings.capitalize(#strings.toLowerCase(status.name()))}"
+                                    th:value="${status.name()}">
+                            </option>
+                        </select>
+                        <span class="rf-error" th:errors="*{status}" th:if="${#fields.hasErrors('status')}"></span>
+                    </div>
+                </div>
+
+                <!-- ── Section: Details ───────────────────── -->
+                <p class="rf-section-label">Details</p>
+
+                <div class="rf-grid-2" style="margin-bottom:16px;">
+                    <!-- Price -->
+                    <div class="rf-field">
+                        <label class="rf-label">Price</label>
+                        <input class="rf-control"
+                               placeholder="0"
+                               th:classappend="${#fields.hasErrors('price')}? 'is-invalid'"
+                               th:field="*{price}"
+                               type="number">
+                        <span class="rf-error" th:errors="*{price}" th:if="${#fields.hasErrors('price')}"></span>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="rf-field">
+                        <label class="rf-label">Capacity</label>
+                        <input class="rf-control"
+                               placeholder="0"
+                               th:classappend="${#fields.hasErrors('capacity')}? 'is-invalid'"
+                               th:field="*{capacity}"
+                               type="number">
+                        <span class="rf-error" th:errors="*{capacity}" th:if="${#fields.hasErrors('capacity')}"></span>
+                    </div>
+                </div>
+
+                <!-- Room Size -->
+                <div class="rf-field" style="margin-bottom:16px;">
+                    <label class="rf-label">Room size</label>
+                    <input class="rf-control"
+                           placeholder="e.g. 200 sq ft"
+                           th:field="*{size}"
+                           type="text">
+                </div>
+
+                <!-- Description -->
+                <div class="rf-field" style="margin-bottom:16px;">
+                    <label class="rf-label">Description</label>
+                    <textarea class="rf-control"
+                              placeholder="Describe the room…"
+                              rows="4"
+                              th:field="*{description}"></textarea>
+                </div>
+
+                <!-- Attached Bathroom -->
+                <div class="rf-field" style="margin-bottom:4px;">
+                    <label class="rf-label">Attached bathroom</label>
+                    <div class="rf-bool-group">
+                        <div class="rf-bool-option">
+                            <input id="bathroom-yes" th:field="*{attachedBathroom}" type="radio" value="true">
+                            <label for="bathroom-yes">Yes</label>
+                        </div>
+                        <div class="rf-bool-option">
+                            <input id="bathroom-no" th:field="*{attachedBathroom}" type="radio" value="false">
+                            <label for="bathroom-no">No</label>
+                        </div>
+                    </div>
+                    <span class="rf-error" th:errors="*{attachedBathroom}"
+                          th:if="${#fields.hasErrors('attachedBathroom')}"></span>
+                </div>
+
+                <!-- ── Section: Images ────────────────────── -->
+                <p class="rf-section-label" style="margin-top:28px;">Room images</p>
+
+                <!-- Existing images -->
+                <div class="rf-image-existing"
+                     th:if="${room.images != null and !#lists.isEmpty(room.images)}">
+                    <img alt="Room image"
+                         class="rf-image-thumb"
+                         th:each="image : ${room.images}"
+                         th:src="@{'/uploads/' + ${image}}">
+                </div>
+
+                <!-- Hidden fields to keep existing images -->
+                <input name="existingImages"
+                       th:each="image : ${room.images}"
+                       th:value="${image}"
+                       type="hidden">
+
+                <!-- Upload zone -->
+                <div class="rf-upload-zone">
+                    <input accept="image/*"
+                           multiple
+                           name="roomImages"
+                           onchange="previewImages(this)"
+                           th:classappend="${#fields.hasErrors('images')}? 'is-invalid'"
+                           type="file">
+                    <div class="rf-upload-icon">
+                        <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                             viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" x2="12" y1="3" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="rf-upload-text">
+                        <p>Upload images</p>
+                        <span>PNG, JPG, WEBP — multiple allowed</span>
+                    </div>
+                </div>
+                <span class="rf-error" th:errors="*{images}" th:if="${#fields.hasErrors('images')}"></span>
+
+                <!-- New image previews -->
+                <div class="rf-preview" id="imagePreview"></div>
+
+                <!-- ── Footer ──────────────────────────────── -->
+                <div class="rf-footer">
+                    <button class="rf-btn rf-btn-primary"
+                            th:text="${formTitle == 'Edit Room' ? 'Update room' : 'Save room'}"
+                            type="submit">Save room
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Error alert -->
+    <div class="rf-alert" th:if="${error}" th:text="${error}"></div>
+
+</section>
+
+<script>
+    function previewImages(input) {
+      const preview = document.getElementById('imagePreview');
+      preview.innerHTML = '';
+      if (input.files) {
+        Array.from(input.files).forEach(file => {
+          const reader = new FileReader();
+          reader.onload = e => {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            preview.appendChild(img);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+</script>
+

@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: hostelhub
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/hostelhub
+    username: root
+    password: root123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  thymeleaf:
+    cache: false
+
+  #  autoconfigure:
+  #    exclude: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+  security:
+    user:
+      name: user
+      password: "12"
+
+  web:
+    resources:
+      static-locations:
+        - classpath:/static/
+        - file:src/main/resources/static/
+
+server:
+  port: 8080
